@@ -3,7 +3,7 @@ import App from "../layouts/App.astro";
 import Footer from "../components/Footer.astro";
 import PostCard from "../components/PostCard.astro";
 import Project from "../components/Project.astro";
-import { posts } from "@/utils/posts.ts";
+import { posts, recentPosts } from "@/utils/posts.ts";
 import type { MetaProps } from "../lib/meta.ts";
 
 const meta: MetaProps = {
@@ -58,7 +58,7 @@ const meta: MetaProps = {
       </p>
       </div>
       <div class="grid gap-8 lg:grid-cols-3">
-      {posts.slice(0, 3).map((post) => <PostCard post={post} />)}
+      {recentPosts(posts).map((post) => <PostCard post={post} />)}
     </div>
     </div>
   </section>

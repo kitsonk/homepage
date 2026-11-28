@@ -27,11 +27,14 @@ export interface FrontMatter extends Record<string, unknown> {
   author: string;
 }
 
-export const posts: Post[] = postsJson.map(({ date, tags, ...rest }) => ({
+export const posts: Post[] = postsJson.map(({ date, ...rest }) => ({
   date: new Date(date),
-  tags: tags ?? [],
   ...rest,
 }));
+
+export function recentPosts(list: Post[], excludeId?: string): Post[] {
+  return list.filter((post) => post.id !== excludeId).slice(0, 3);
+}
 
 export async function buildPosts(): Promise<Post[]> {
   const files = await readdir("./posts", { withFileTypes: true });

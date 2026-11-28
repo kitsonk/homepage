@@ -1,12 +1,14 @@
 ---
 import PostCard from "./PostCard.astro";
+import { recentPosts } from "@/utils/posts.ts";
 import type { Post } from "@/utils/posts.ts";
 
 interface Props {
   posts: Post[];
+  excludeId?: string;
 }
 
-const { posts } = Astro.props;
+const { posts, excludeId } = Astro.props;
 ---
 <aside
   aria-label="Recent posts"
@@ -17,7 +19,7 @@ const { posts } = Astro.props;
       Recent posts
     </h2>
     <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
-      {posts.slice(0, 3).map((post) => <PostCard post={post} />)}
+      {recentPosts(posts, excludeId).map((post) => <PostCard post={post} />)}
     </div>
   </div>
 </aside>

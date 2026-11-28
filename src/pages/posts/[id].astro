@@ -37,7 +37,7 @@ if (post) {
     post ? (
       <>
         <PostArticle post={post} content={content} />
-        <Recent posts={posts} />
+        <Recent posts={posts} excludeId={post.id} />
         <Footer />
       </>
     ) : (
