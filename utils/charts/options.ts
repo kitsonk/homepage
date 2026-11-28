@@ -67,14 +67,6 @@ export function barChartOptions({ name, labels, data, color }: BarChartOptions):
         formatter: (value: number) => String(value),
       },
     },
-    // SSR serialises only the chart SVG (the legend is HTML), so this legend is
-    // never drawn in the static output; kept as the documented style intent.
-    legend: {
-      show: true,
-      position: "bottom",
-      fontSize: "20px",
-      fontFamily: BODY_TYPEFACE,
-      labels: { colors: CATEGORY_LABEL_COLOR },
-    },
+    // No legend: SSR serialises only the chart SVG, and the legend is HTML.
   };
 }
