@@ -51,13 +51,21 @@ async function getPost(id: string, isDir = false): Promise<Post> {
   const path = isDir ? `./posts/${id}/index.md` : `./posts/${id}.md`;
   const str = await readFile(path, "utf8");
   const {
-    attrs: { title, description, date, author, hero = "", tags, summary },
+    attrs: { title, description, date, author, hero = "", tags = [], summary },
     body: content,
   } = extract<FrontMatter>(str);
+  if (typeof title !== "string" || title === "") throw new Error(`Post "${id}": missing/invalid title`);
+  if (typeof author !== "string" || author === "") throw new Error(`Post "${id}": missing/invalid author`);
+  const parsedDate = new Date(date);
+  if (Number.isNaN(parsedDate.getTime())) throw new Error(`Post "${id}": missing/invalid date`);
+  if (!Array.isArray(tags)) throw new Error(`Post "${id}": invalid tags`);
+  if (typeof hero !== "string" && (typeof hero !== "object" || hero === null || typeof hero.src !== "string")) {
+    throw new Error(`Post "${id}": invalid hero`);
+  }
   return {
     id,
     title,
-    date,
+    date: parsedDate,
     author,
     hero: typeof hero === "string" ? { src: hero } : hero,
     href: `/posts/${id}`,

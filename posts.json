@@ -317,6 +317,7 @@
       "src": ""
     },
     "href": "/posts/My-Royals-Royce-is-not-Going-Fast-Enough",
+    "tags": [],
     "summary": "I am experiencing up close what when I was young was taught was a horrible evil, “socialised medicine.”\n",
     "readEstimate": 4,
     "isDir": false
@@ -330,6 +331,7 @@
       "src": ""
     },
     "href": "/posts/Rewriting-History",
+    "tags": [],
     "summary": "On Friday, Simon and I re-wrote history.  We walked into the Wandsworth Registrar’s Office and walked out as a couple who had been married since December 2006.\n",
     "readEstimate": 2,
     "isDir": false
@@ -359,6 +361,7 @@
       "src": ""
     },
     "href": "/posts/Marriage-Equality-Finally",
+    "tags": [],
     "summary": "Yesterday I was in tears, in the office.",
     "readEstimate": 3,
     "isDir": false
@@ -372,6 +375,7 @@
       "src": ""
     },
     "href": "/posts/Marriage-Equality",
+    "tags": [],
     "summary": "Being “gay” does not dominate my life and I don’t often think about being “gay”. I do often thing of my civil partner, Simon, much as I would assume any married couple would.\n",
     "readEstimate": 3,
     "isDir": false
@@ -401,6 +405,7 @@
       "src": ""
     },
     "href": "/posts/ES5-Accessor-Properties",
+    "tags": [],
     "summary": "I have been messing around this weekend with Object.defineProperty and realising some unanticipated behaviour when using accessor properties and prototype inheritance.\n",
     "readEstimate": 1,
     "isDir": false
@@ -480,6 +485,7 @@
       "src": ""
     },
     "href": "/posts/Goodbye-TextMate-2-Hello-Sublime-Text-2",
+    "tags": [],
     "summary": "I tried, I really tried TextMate, but having dealt with an alpha of 2 for a long time with no clear indication of what is going on, dwindling community innovation and just a few really annoying things that I couldn’t continue to put up with, I have this morning tried Sublime Text 2 and I am afraid I am not looking back.\n",
     "readEstimate": 2,
     "isDir": false
@@ -541,6 +547,7 @@
       "src": ""
     },
     "href": "/posts/Marriage",
+    "tags": [],
     "summary": "On the 6th December 2006 I entered into a civil partnership with Simon.  It was about a year after the UK made such an option open to us.  I encountered the immigration officer years later as I became an immigration advocate in the UK.  He indicated to me that my proposed civil partnership visa was the first one he had ever issued.\n",
     "readEstimate": 2,
     "isDir": false
@@ -554,6 +561,7 @@
       "src": ""
     },
     "href": "/posts/Just-git-on-with-it",
+    "tags": [],
     "summary": "Ok, coding nerd moment here.  I have been becoming more and more involved in my spare time with the Dojo Toolkit.  For me it keeps my mind in an enjoyable \"problem solving\" mode, which I enjoy, versus necessarily all the fun of being a senior IT manager affords itself, where I wouldn’t get near the sharp end of code even if I wanted to.\n",
     "readEstimate": 1,
     "isDir": false
@@ -567,6 +575,7 @@
       "src": ""
     },
     "href": "/posts/2012",
+    "tags": [],
     "summary": "I have tried to make New Year’s resolutions before, but they usually come to naught.  So this isn’t a news years resolution post, this is just a plan.\n",
     "readEstimate": 2,
     "isDir": false
@@ -580,6 +589,7 @@
       "src": ""
     },
     "href": "/posts/two-idiots-abroad",
+    "tags": [],
     "summary": "My boss and I recently went on trip to India.  We called ourselves \"Two Idiots Abroad\" which was apropos we felt since we worked for Sky and Sky had the TV Show An Idiot Abroad.\n",
     "readEstimate": 5,
     "isDir": false
@@ -641,6 +651,7 @@
       "src": ""
     },
     "href": "/posts/In-Memory",
+    "tags": [],
     "summary": "Ten years on and I still remember that day very well.  I was working in Dublin, at a client site, looking down onto College Green.  It happened that there were two other American’s in the office with me, my boss and a peer of mine.  It was just another day.\n",
     "readEstimate": 6,
     "isDir": false
@@ -790,6 +801,7 @@
       "src": ""
     },
     "href": "/posts/PHP-Restful",
+    "tags": [],
     "summary": "I have been working with the dojo Toolkit for a couple of years and one of the things that I had to do was implement a RESTful class handler in PHP to support the ability to implement RESTful services.\n",
     "readEstimate": 1,
     "isDir": false
@@ -835,6 +847,7 @@
       "src": ""
     },
     "href": "/posts/hardware-and-hardtimes",
+    "tags": [],
     "summary": "Ok, I will admit I have been totally remiss in keeping my blog up to date.\n",
     "readEstimate": 1,
     "isDir": false
@@ -848,6 +861,7 @@
       "src": ""
     },
     "href": "/posts/Lost",
+    "tags": [],
     "summary": "I have been losing weight since I went to Structure House in October 2006. Originally 318 lbs, I have gotten myself down to around 228 lbs on most days. My original goal was to get to 218 lbs by September 2007 and it looks like I might make it.\n",
     "readEstimate": 1,
     "isDir": false
@@ -861,6 +875,7 @@
       "src": ""
     },
     "href": "/posts/09f911029d74e35bd84156c5635688c0",
+    "tags": [],
     "summary": "What can you say about a number?",
     "readEstimate": 0,
     "isDir": false
@@ -970,6 +985,7 @@
       "src": ""
     },
     "href": "/posts/and-so-it-continues",
+    "tags": [],
     "summary": "Now I am not naive enough to think that the NSA doesn’t do things to spy on American’s without proper oversight or permission, but the amount of information that has come to light is rather amazing and takes consideration.\n",
     "readEstimate": 1,
     "isDir": false
@@ -999,6 +1015,7 @@
       "src": ""
     },
     "href": "/posts/and-so-it-begins",
+    "tags": [],
     "summary": "Well, it was going to happen sooner or later... And now it has happened.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1179,6 +1196,7 @@
       "src": ""
     },
     "href": "/posts/tin-foil-hats",
+    "tags": [],
     "summary": "Wacko people saying they blew up their new $20 bills by microwaving the RFID tags out of them can be found here.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1192,6 +1210,7 @@
       "src": ""
     },
     "href": "/posts/who-let-the-dogs-out",
+    "tags": [],
     "summary": "It seems that Clarke has gotten his wish after his appearance on 60 Minutes. The hounds from hell have been unleashed on the earth.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1205,6 +1224,7 @@
       "src": ""
     },
     "href": "/posts/ack-ins",
+    "tags": [],
     "summary": "This low carb thing sucks! I feel like crap, but I am losing weight.",
     "readEstimate": 0,
     "isDir": false
@@ -1218,6 +1238,7 @@
       "src": ""
     },
     "href": "/posts/donkey-diddling",
+    "tags": [],
     "summary": "Ok, maybe I got a hang-up with devient sex, but oh well. This from odd news from Reuters.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1231,6 +1252,7 @@
       "src": ""
     },
     "href": "/posts/speaking-analy",
+    "tags": [],
     "summary": "From the News of the Weird...",
     "readEstimate": 0,
     "isDir": false
@@ -1244,6 +1266,7 @@
       "src": ""
     },
     "href": "/posts/mail-box-madness",
+    "tags": [],
     "summary": "Someone ran into my mailbox yesterday, knocked the mailbox of its post and left it lying in my driveway. I didn't even get as much as a little note.\n",
     "readEstimate": 0,
     "isDir": false
@@ -1257,6 +1280,7 @@
       "src": ""
     },
     "href": "/posts/enormous-penis",
+    "tags": [],
     "summary": "Do you ever feel like your sense of humour is unappreciated? Do you feel sometimes it isn't even worth telling people what you find funny, because no one is going to laugh as loud as you do at something?\n",
     "readEstimate": 1,
     "isDir": false
@@ -1270,6 +1294,7 @@
       "src": ""
     },
     "href": "/posts/salad-bar-brawl",
+    "tags": [],
     "summary": "I love The Smoking Gun. It always amazes me how us average people can become really weird in an instant, and how famous people have just as many problems as us.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1283,6 +1308,7 @@
       "src": ""
     },
     "href": "/posts/things-that-go-pop-in-the-night",
+    "tags": [],
     "summary": "Well... I knew it was going to happen sooner or later, I just kept hoping for later. My Mitsubishi 900u monitor \"blew up\" yesterday.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1296,6 +1322,7 @@
       "src": ""
     },
     "href": "/posts/we-loves-the-oscars",
+    "tags": [],
     "summary": "Well, all I can say is that it was nice that Lord of the Rings won 11 Oscars.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1309,6 +1336,7 @@
       "src": ""
     },
     "href": "/posts/depressed-homosexual-tendencies",
+    "tags": [],
     "summary": "I was a bit frustrated last week. I had purchased tickets long ago to see Rufus Wainwright in concert.\n",
     "readEstimate": 0,
     "isDir": false
@@ -1322,6 +1350,7 @@
       "src": ""
     },
     "href": "/posts/institutions",
+    "tags": [],
     "summary": "I was watching Real Time with Bill Maher and Sir Ian McKellen was on. The subject of gay marriage came up.\n",
     "readEstimate": 1,
     "isDir": false
@@ -1335,6 +1364,7 @@
       "src": ""
     },
     "href": "/posts/first-post",
+    "tags": [],
     "summary": "Well, finally couldn't stand it anymore.",
     "readEstimate": 1,
     "isDir": false

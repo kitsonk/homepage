@@ -19,7 +19,7 @@ interface Props {
 
 const { post, content } = Astro.props;
 const { title, author, date } = post;
-const { name, title: authorTitle, avatar } = config.authors[author as keyof typeof config["authors"]];
+const { name, title: authorTitle, avatar } = config.authors[author as keyof typeof config["authors"]] ?? { name: "", title: "", avatar: "" };
 const html = render(content, { allowIframes: true });
 const formatMedium = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
