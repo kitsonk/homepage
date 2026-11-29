@@ -6,18 +6,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node utils/copy_post_assets.ts",
-    "build:posts": "node utils/build_posts.ts",
     "start": "wrangler dev -c dist/server/wrangler.json",
     "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.4",
-    "@deno/gfm": "npm:@jsr/deno__gfm@^0.11.0",
-    "@std/front-matter": "npm:@jsr/std__front-matter@^1.0.9",
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@tailwindcss/vite": "^4.2.4",
     "apexcharts": "^6.10.0",
     "astro": "^7.2.0",
-    "prismjs": "1.30.0",
+    "satteri": "^0.11.7",
     "tailwindcss": "^4.2.4"
   },
   "devDependencies": {

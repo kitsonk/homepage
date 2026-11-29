@@ -10,7 +10,6 @@ interface RssPost {
   hero: { src: string; alt?: string };
   summary: string;
   readEstimate: number;
-  isDir: boolean;
 }
 
 function escapeXml(value: string): string {

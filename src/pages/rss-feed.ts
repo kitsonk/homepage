@@ -1,8 +1,8 @@
 import type { APIRoute } from "astro";
-import postsJson from "../../posts.json" with { type: "json" };
 import { buildRss } from "../lib/rss.ts";
+import { allPosts } from "@/utils/posts.ts";
 
-export const GET: APIRoute = () =>
-  new Response(buildRss(postsJson), {
+export const GET: APIRoute = async () =>
+  new Response(buildRss((await allPosts()).map((p) => ({ ...p, date: p.date.toISOString() }))), {
     headers: { "content-type": "application/rss+xml; charset=utf-8" },
   });

@@ -1,26 +1,14 @@
 ---
-import { render } from "@deno/gfm";
-
-import "prismjs/components/prism-diff.js";
-import "prismjs/components/prism-jsx.js";
-import "prismjs/components/prism-javascript.js";
-import "prismjs/components/prism-json.js";
-import "prismjs/components/prism-rust.js";
-import "prismjs/components/prism-tsx.js";
-import "prismjs/components/prism-typescript.js";
-
 import config from "@/config.json";
 import type { Post } from "@/utils/posts.ts";
 
 interface Props {
   post: Post;
-  content: string;
 }
 
-const { post, content } = Astro.props;
+const { post } = Astro.props;
 const { title, author, date } = post;
 const { name, title: authorTitle, avatar } = config.authors[author as keyof typeof config["authors"]] ?? { name: "", title: "", avatar: "" };
-const html = render(content, { allowIframes: true });
 const formatMedium = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 ---
@@ -62,7 +50,7 @@ const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
           {title}
         </h1>
       </header>
-      <div class="markdown" set:html={html}></div>
+      <div class="markdown"><slot /></div>
     </article>
   </div>
 </main>

@@ -3,8 +3,9 @@ import App from "../layouts/App.astro";
 import Footer from "../components/Footer.astro";
 import PostCard from "../components/PostCard.astro";
 import Project from "../components/Project.astro";
-import { posts, recentPosts } from "@/utils/posts.ts";
+import { allPosts, recentPosts } from "@/utils/posts.ts";
 import type { MetaProps } from "../lib/meta.ts";
+const posts = await allPosts();
 
 const meta: MetaProps = {
   title: "7 foot tall cactus",

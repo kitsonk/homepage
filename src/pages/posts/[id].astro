@@ -5,29 +5,29 @@ import NotFound from "../../components/NotFound.astro";
 import PostArticle from "../../components/PostArticle.astro";
 import Recent from "../../components/Recent.astro";
 import { type MetaProps, NOT_FOUND_META } from "../../lib/meta.ts";
-import { getPostContent } from "../../lib/postContent.ts";
-import { posts } from "@/utils/posts.ts";
+import { getCollection, render } from "astro:content";
+import { toPost, type Post } from "@/utils/posts.ts";
 
-let post = posts.find(({ id }) => id.toLowerCase() === (Astro.params.id ?? "").toLowerCase());
+const entries = await getCollection("posts");
+const entry = entries.find(
+  ({ id }) => id.toLowerCase() === (Astro.params.id ?? "").toLowerCase(),
+);
+const posts = entries.map(toPost).sort((a, b) => b.date.getTime() - a.date.getTime());
+let post: Post | undefined;
 let meta: MetaProps = NOT_FOUND_META;
-let content = "";
-if (post) {
-  const body = await getPostContent(post);
-  if (body === null) {
-    post = undefined;
-    Astro.response.status = 404;
-  } else {
-    content = body;
-    meta = {
-      title: post.title,
-      description: post.summary,
-      keywords: ["blog", ...post.tags],
-      image: post.hero.src,
-      alt: post.hero.alt,
-      type: "article",
-      canonical: post.href,
-    };
-  }
+let Content: ReturnType<typeof render> extends Promise<infer R> ? R["Content"] : never;
+if (entry) {
+  post = toPost(entry);
+  ({ Content } = await render(entry));
+  meta = {
+    title: post.title,
+    description: post.summary,
+    keywords: ["blog", ...post.tags],
+    image: post.hero.src,
+    alt: post.hero.alt,
+    type: "article",
+    canonical: post.href,
+  };
 } else {
   Astro.response.status = 404;
 }
@@ -36,7 +36,7 @@ if (post) {
   {
     post ? (
       <>
-        <PostArticle post={post} content={content} />
+        <PostArticle post={post}><Content /></PostArticle>
         <Recent posts={posts} excludeId={post.id} />
         <Footer />
       </>

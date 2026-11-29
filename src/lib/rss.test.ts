@@ -12,7 +12,6 @@ test("buildRss - escapes text and emits a valid pubDate", () => {
     hero: { src: "/posts/x/hero.webp" },
     summary: "Summary & <more>",
     readEstimate: 3,
-    isDir: true,
   }]);
   expect(xml).toContain("<title>A &amp; B &lt;C&gt; &quot;D&quot; &apos;E&apos;</title>");
   expect(xml).toContain("<description>Summary &amp; &lt;more&gt;</description>");
