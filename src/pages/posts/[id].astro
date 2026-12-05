@@ -6,12 +6,10 @@ import PostArticle from "../../components/PostArticle.astro";
 import Recent from "../../components/Recent.astro";
 import { type MetaProps, NOT_FOUND_META } from "../../lib/meta.ts";
 import { getCollection, render } from "astro:content";
-import { toPost, type Post } from "@/utils/posts.ts";
+import { findPostEntry, toPost, type Post } from "@/utils/posts.ts";
 
 const entries = await getCollection("posts");
-const entry = entries.find(
-  ({ id }) => id.toLowerCase() === (Astro.params.id ?? "").toLowerCase(),
-);
+const entry = findPostEntry(entries, Astro.params.id);
 const posts = entries.map(toPost).sort((a, b) => b.date.getTime() - a.date.getTime());
 let post: Post | undefined;
 let meta: MetaProps = NOT_FOUND_META;

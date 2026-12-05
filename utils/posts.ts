@@ -26,6 +26,9 @@ export function toPost(entry: CollectionEntry<"posts">): Post {
     readEstimate: entry.data.readEstimate ?? readEstimate(entry.body ?? ""),
   };
 }
+export function findPostEntry(entries: CollectionEntry<"posts">[], id: string | undefined): CollectionEntry<"posts"> | undefined {
+  return entries.find((entry) => entry.id.toLowerCase() === (id ?? "").toLowerCase());
+}
 
 export async function allPosts(): Promise<Post[]> {
   return (await getCollection("posts")).map(toPost).sort((a, b) => b.date.getTime() - a.date.getTime());

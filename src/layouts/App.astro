@@ -21,6 +21,7 @@ const imageUrl = image ? new URL(image, "https://kitsonkelly.com/").toString() :
 const hasImage = Boolean(imageUrl);
 const imageAlt = hasImage ? alt : "7 foot tall cactus logo";
 const showImageAlt = hasImage ? Boolean(alt) : true;
+const markdownHref = canonical ? `https://kitsonkelly.com${canonical === "/" ? "/index" : canonical}.md` : undefined;
 ---
 <!doctype html>
 <html lang="en-AU">
@@ -83,6 +84,7 @@ const showImageAlt = hasImage ? Boolean(alt) : true;
     <meta name="keywords" content={keywords.join(", ")} />
 
     {canonical ? <link rel="canonical" href={`https://kitsonkelly.com${canonical}`} /> : null}
+    {markdownHref ? <link rel="alternate" type="text/markdown" href={markdownHref} /> : null}
 
     <script
       data-goatcounter="https://kitsonk.goatcounter.com/count"
