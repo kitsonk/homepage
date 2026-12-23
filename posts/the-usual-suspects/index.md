@@ -3,7 +3,7 @@ title: "The Usual Suspects"
 description: >
   Experiences in supporting HTTP servers on multiple Javascript run-times.
 date: 2024-03-09T12:00:00+10:00
-hero: /posts/the-usual-suspects/hero.webp
+hero: ./hero.webp
 summary: >
   The Javascript eco-system is varied these days and JSR is attempting to be a
   package registry up for the challenge. I wanted to share my experience of
@@ -23,7 +23,7 @@ the challenge. I wanted to share my experience of taking the middleware framewor
 [Deno](https://deno.land/) and making it work under [Node.js](https://nodejs.org/), [Bun](https://bun.sh/) and
 [Cloudflare Workers](https://workers.cloudflare.com/).
 
-![A suspect lineup featuring an anthropomorphic Chinese dumpling, a cartoon brontosaurus, a construction worker in hi-viz, and a turtle wearing flight goggles](/posts/the-usual-suspects/hero.webp)
+![A suspect lineup featuring an anthropomorphic Chinese dumpling, a cartoon brontosaurus, a construction worker in hi-viz, and a turtle wearing flight goggles](./hero.webp)
 
 ## The story so far
 

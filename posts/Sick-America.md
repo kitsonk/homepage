@@ -1,7 +1,7 @@
 ---
 title: Sick America
 date: 2017-06-25 16:55:36
-hero: /images/Healthcare.jpg
+hero: ../src/assets/images/Healthcare.jpg
 summary: >
   Having now lived full time outside of the US for over a decade, in the UK
   where we have socialised medical care. A word I was taught from all aspects as
@@ -17,7 +17,7 @@ word I was taught from all aspects as _evil_ and _anti-American_. I can say with
 
 <!-- more -->
 
-![One Does Not Simply Get Healthcare in America](/images/Healthcare.jpg)
+![One Does Not Simply Get Healthcare in America](../src/assets/images/Healthcare.jpg)
 
 In 1981 in the US, only 8% of families cited medical bills as reasons for their bankruptcy, by 2009, it was estimated
 that that was 62.1%[<sup>1</sup>](http://amjmed.org/under-aca-medical-bankruptcy-continues/). I recently saw an old high

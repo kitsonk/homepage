@@ -8,10 +8,13 @@ import headingAnchors from "./utils/markdown/headingAnchors.ts";
 
 export default defineConfig({
   output: "server",
-  // The site uses no sessions, client islands or image components; keeping both
-  // off avoids unused SESSION (KV) and IMAGES bindings in the Worker.
+  // Images are optimised at build time (Sharp) in prerendered pages; compile
+  // keeps the adapter from binding a Cloudflare IMAGES service. Sessions are
+  // unused, so keep that off too rather than binding SESSION (KV).
   session: false,
-  adapter: cloudflare({ imageService: "passthrough" }),
+  adapter: cloudflare({ imageService: "compile" }),
+  image: { layout: "constrained", responsiveStyles: true },
+  build: { format: "file" },
   compressHTML: true, // lossless whitespace mode (default strips inter-element whitespace)
   trailingSlash: "never", // URL space parity: /blog works, /blog/ does not
   markdown: {

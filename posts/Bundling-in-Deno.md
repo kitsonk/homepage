@@ -7,7 +7,7 @@ date: 2019-12-10T09:00:00Z
 tags:
   - deno
   - bundling
-hero: /images/DenoBundling.png
+hero: ../src/assets/images/DenoBundling.png
 author: kitsonk
 ---
 

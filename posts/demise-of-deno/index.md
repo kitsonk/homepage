@@ -2,7 +2,7 @@
 title: "The Demise of Deno"
 description: Reflections on the life and untimely demise of Deno.
 date: 2026-12-02T12:00:00+11:00
-hero: /posts/demise-of-deno/hero.jpg
+hero: ./hero.jpg
 summary: >
   Deno will always be a part of me and while the team have moved into
   Cloudflare, this is yet again a time in my life where the best didn't win.
@@ -16,7 +16,7 @@ author: kitsonk
 Deno will always be a part of me and while the team have moved into Cloudflare,
 this is yet again a time in my life where the best didn't win.
 
-![A funeral for Deno the dinosaur](/posts/demise-of-deno/hero.jpg)
+![A funeral for Deno the dinosaur](./hero.jpg)
 
 ## Pre History
 

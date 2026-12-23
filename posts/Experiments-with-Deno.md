@@ -2,7 +2,7 @@
 title: "Experiments with Deno"
 summary: My early explorations into Deno.
 date: 2018-05-31T09:18:03Z
-hero: /images/Dojo_Experiments.png
+hero: ../src/assets/images/Dojo_Experiments.png
 tags:
   - v8
   - typescript

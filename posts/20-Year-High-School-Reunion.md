@@ -96,4 +96,4 @@ and is more than thrilled to see that the girl of long ago, who he tried his har
 into a wonderful women who this man very much respects. Jen, best wishes for you and your family. Life is seldom handed
 to you, and Jen, you have earned every part of it you enjoy.
 
-![Jen and myself at the 20 years high school reunion](/images/kit_and_jen.jpg)
+![Jen and myself at the 20 years high school reunion](../src/assets/images/kit_and_jen.jpg)

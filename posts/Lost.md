@@ -15,15 +15,15 @@ I have been losing weight since I went to [Structure House](https://www.structur
 
 To give you an idea, here is a picture of me when I was at Structure House:
 
-![me in October 2006](/images/KPK-OCT-06.jpg)
+![me in October 2006](../src/assets/images/KPK-OCT-06.jpg)
 
 Here is a picture me about 2 months after leaving Structure House:
 
-![me in January 2007](/images/KPK-JAN-07.jpg)
+![me in January 2007](../src/assets/images/KPK-JAN-07.jpg)
 
 And here is a picture taken last weekend:
 
-![me in July 2007](/images/KPK-JUL-07.jpg)
+![me in July 2007](../src/assets/images/KPK-JUL-07.jpg)
 
 As you can see, my weight loss is doing well for me and it has made a huge difference in my life. I hope anyone who
 struggles with their weight can get into a situation where they can begin to tackle it and overcome those obstacles.

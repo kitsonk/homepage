@@ -5,8 +5,6 @@
   --font-header: "Love Ya Like A Sister", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 
-  --background-image-hero-pattern: url("/images/bg_green.jpg");
-
   --color-primary: oklch(50.823% 0.07615 119.86);
   --color-primary-50: oklch(85.695% 0.05166 117.16);
   --color-primary-100: oklch(83.428% 0.06286 118.7);

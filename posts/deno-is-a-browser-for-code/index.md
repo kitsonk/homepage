@@ -1,9 +1,8 @@
 ---
 title: "Deno is a Browser for Code"
 date: 2020-05-28T12:00:17+10:00
-hero:
-  src: /posts/deno-is-a-browser-for-code/hero.png
-  alt: Title card showing Deno Logo
+hero: ./hero.png
+heroAlt: Title card showing Deno Logo
 summary: >
   Explaining the different mental model Deno has about managing dependant code.
 tags:
@@ -81,7 +80,7 @@ My personal feeling is it was a bit of the tail wagging the dog, in that the beh
 created a problem that then needed an imperfect solution to fix it. Any of us that have lived with the eco-system for a
 long time know that the fix to a lot of issues is `rm -rf node_modules package-lock.json && npm install`.
 
-![Have you tried "rm -rf node modules && npm install" IT Crowd meme](/images/have-you-tried-rm-rf-node-modules-npm-install.jpg)
+![Have you tried "rm -rf node modules && npm install" IT Crowd meme](../../src/assets/images/have-you-tried-rm-rf-node-modules-npm-install.jpg)
 
 That being said, Deno has two solutions for that. First, is that Deno caches modules. That cache can be checked into
 your source control, and the `--cached-only` flag will ensure that there is not attempts to retrieve remote modules. The

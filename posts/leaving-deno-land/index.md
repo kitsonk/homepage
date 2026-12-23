@@ -2,7 +2,7 @@
 title: "Leaving Deno Land"
 description: Reflections on having left Deno after two years.
 date: 2023-07-08T12:00:00+10:00
-hero: /posts/leaving-deno-land/hero.png
+hero: ./hero.png
 summary: >
   I left Deno at the end of October 2022 and have some reflections on what it
   has been like since then.
@@ -18,7 +18,7 @@ At the end of October 2022 I made the hard decision to leave Deno and started wo
 joining Deno and in one way it was a return to my roots. Looking back at my time of Deno is for me, a story in following
 a passion project, both with upsides and downsides.
 
-![Deno in a built up city in the rain](/posts/leaving-deno-land/hero.png)
+![Deno in a built up city in the rain](./hero.png)
 
 ## Goodbye, Denoland
 

@@ -2,7 +2,7 @@
 title: "Fresh 2 and Deno Deploy Early Access"
 description: My journey in taking my homepage and migrating to Fresh 2 and Deploy Early Access.
 date: 2025-08-12T12:00:00+10:00
-hero: /posts/fresh-2-deploy-ea/hero.jpg
+hero: ./hero.jpg
 summary: >
   Both Fresh 2 and Deploy Early Access are being heavily worked on, but I wanted to take both for a "test drive" to see
   what the current state of play was for both of these, in particular what it takes to move from Fresh 1 and the
@@ -20,7 +20,7 @@ Both [Fresh 2](https://jsr.io/@fresh/core@2.0.0-alpha.57) and
 for a "test drive" to see what the current state of play was for both of these, in particular what it takes to move from
 Fresh 1 and the original Deno Deploy, which has been a host to this blog for a long time.
 
-![A 2-D cartoon child sauropod investigating a large glowing lemon on the ground](/posts/fresh-2-deploy-ea/hero.jpg)
+![A 2-D cartoon child sauropod investigating a large glowing lemon on the ground](./hero.jpg)
 
 # Fresh 2
 
@@ -281,7 +281,7 @@ every commit pushed to the repo gets build and deployed without any GitHub actio
 One big thing I noticed everywhere is the focus on being "production" ready, with appropriate telemetry information
 available everywhere. For example, how this application looks on the main org page:
 
-![The 7ft app in the Deploy control panel](/images/deploy_ea_app.png)
+![The 7ft app in the Deploy control panel](../../src/assets/images/deploy_ea_app.png)
 
 And as you drill in deeper you find a pretty rich set of telemetry, including logs, traces and metrics, just built in.
 In addition there is the ability to dispatch the open telemetry information to another endpoint.

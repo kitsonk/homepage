@@ -1,7 +1,7 @@
 ---
 title: Fanboy
 summary: I got to be a fanboy this week.
-hero: /posts/fanboy/hero.jpg
+hero: ./hero.jpg
 date: 2017-06-16 20:05:50
 tags:
   - nerd
@@ -11,7 +11,7 @@ author: kitsonk
 
 I got to be a fanboy this week.
 
-![Picture of Kit and Anders](/images/Kit_Anders.JPG)
+![Picture of Kit and Anders](../../src/assets/images/Kit_Anders.JPG)
 
 It isn't often that you get to meet someone who has their own
 [wikipedia page](https://en.wikipedia.org/wiki/Anders_Hejlsberg). Let alone someone who had tangentially had a huge
@@ -20,7 +20,7 @@ influence in your life. Anders has lived his life blissfully unaware of the impa
 For those who don't know, Anders is _Technical Fellow_ at Microsoft and is the architect of many modern programming
 languages.
 
-![Picture of my CSC homework written in Turbo Pascal dated 1991](/images/Homework.png)
+![Picture of my CSC homework written in Turbo Pascal dated 1991](../../src/assets/images/Homework.png)
 
 Our _relationship_ started in High School, where I learned [Turbo Pascal](https://en.wikipedia.org/wiki/Turbo_Pascal)
 which continued into the semester at

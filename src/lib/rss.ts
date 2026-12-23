@@ -7,7 +7,7 @@ interface RssPost {
   author: string;
   href: string;
   tags?: string[];
-  hero: { src: string; alt?: string };
+  hero?: { src: string };
   summary: string;
   readEstimate: number;
 }
@@ -24,7 +24,7 @@ function escapeXml(value: string): string {
 export function buildRss(posts: RssPost[]): string {
   const items = posts.map((post) => {
     const href = new URL(post.href, SITE).toString();
-    const hero = post.hero.src ? new URL(post.hero.src, SITE).toString() : undefined;
+    const hero = post.hero?.src ? new URL(post.hero.src, SITE).toString() : undefined;
     const categories = (post.tags ?? []).map((tag) => `<category>${escapeXml(tag)}</category>`).join("");
     return `<item>` +
       `<title>${escapeXml(post.title)}</title>` +

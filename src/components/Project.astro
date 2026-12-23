@@ -1,11 +1,15 @@
 ---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
 interface Props {
   title: string;
-  logo: string;
+  logo: ImageMetadata | string;
   href: string;
 }
 
 const { title, logo, href } = Astro.props;
+const logoClass = "justify-center items-center mb-4 w-12 h-12 rounded bg-white lg:h-16 lg:w-16 p-2";
 ---
 <div class="p-6 bg-gray-50 rounded shadow dark:bg-gray-800">
   <a
@@ -13,11 +17,9 @@ const { title, logo, href } = Astro.props;
     target="_blank" rel="noopener"
     class="text-green-700 dark:text-green-400 hover:underline"
   >
-    <img
-      class="justify-center items-center mb-4 w-12 h-12 rounded bg-white lg:h-16 lg:w-16 p-2"
-      src={logo}
-      alt={`${title} logo`}
-    />
+    {typeof logo === "string"
+      ? <img class={logoClass} src={logo} width="64" height="64" alt={`${title} logo`} />
+      : <Image class={logoClass} src={logo} alt={`${title} logo`} width={64} height={64} />}
     <h3 class="font-header mb-2 text-xl font-bold">
       {title}
     </h3>

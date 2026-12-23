@@ -11,16 +11,17 @@ embed, so every interactive concern is a plain hyperlink or form.
 
 - 8 HTML pages, 6 chart-SVG endpoints (ApexCharts SSR → static SVG), an RSS
   feed, plus GoatCounter hit counting via the client-side `count.js` embed in
-  `src/layouts/App.astro`. Post assets are copied to
-  static output at build time.
+  `src/layouts/App.astro`. Raster images (post bodies, heroes, avatar, project
+  logos) live in `src/assets/images/` and are optimised at build time.
 - Content is committed Markdown under `posts/`, loaded at build time onto
   Astro's native stack: a `glob()` content collection validates front-matter
   with a Zod schema, and Sätteri (Astro's Rust markdown processor) renders
   bodies. There is no committed content index and no `build:posts` step.
-- Everything is rendered per-request (SSR) and nothing is cached in memory,
-  with one exception: the six chart endpoints are prerendered at build time
-  (`export const prerender = true`) and served as Workers assets. (Prerendering
-  content routes is the documented mitigation if Workers CPU limits bite.)
+- `/`, `/blog`, every post page (`src/pages/posts/[id].astro`) and the six chart
+  endpoints are prerendered at build time (`export const prerender = true`) and
+  served as Workers assets, so Astro can optimise their images. The other pages
+  (`/about`, `/contact`, `/resume-cv`, `404.astro`), the `.md` endpoints, RSS
+  and `llms.txt` are rendered per-request; nothing is cached in memory.
 - This repo migrated off Deno (Deno Deploy) in Nov 2026. Deno is gone from the
   toolchain; the only `Deno.` string left is site prose about Oak in
   `src/pages/index.astro`.
@@ -50,14 +51,21 @@ endpoints: src/pages/**/*.ts export `const GET: APIRoute` and return a Response 
   into `PostArticle.astro`, which renders `<slot />` inside its `.markdown`
   div. Workers has no filesystem — never reintroduce runtime file reads or
   build-time generated indexes.
-- **Post assets are static.** `pnpm build` runs `utils/copy_post_assets.ts`,
-  which copies every non-`index.md` file under `posts/<id>/` into
-  `dist/client/posts/<id>/`, served by the Workers asset layer at the same URLs
-  (`/posts/<id>/<file>`). `index.md` is never published. A missing asset falls
-  through to the Worker and renders the 404 page.
-- **One dynamic page route:** `src/pages/posts/[id].astro` (post page + 404
-  branch). The old `posts/[id]/[...path].ts` asset endpoint is gone (Workers has
-  no filesystem).
+- **Prerendered post pages.** `src/pages/posts/[id].astro` is prerendered:
+  `getStaticPaths` emits each post's exact id plus its lowercase form. Unknown
+  `/posts/<id>` URLs fall through to the Worker and render `src/pages/404.astro`
+  (on-demand, status 404); the old `posts/[id]/[...path].ts` asset endpoint is
+  gone (Workers has no filesystem).
+- **Post URL casing.** A request for another casing (e.g. `/posts/HTTP-SPEED`)
+  misses the Workers asset layer, so `src/middleware.ts` resolves the post via
+  `findPostEntry` and serves the exact-case HTML through the `ASSETS` binding
+  (`cloudflare:workers`). `pnpm dev` has no `ASSETS` binding and 404s
+  off-manifest casings.
+- **Markdown negotiation.** `Accept: text/markdown` in `src/middleware.ts`
+  rewrites only on-demand pages (`/about`, `/contact`, `/resume-cv`) to their
+  `.md` endpoints. Prerendered pages are served as static HTML before the Worker
+  runs, so markdown there is reachable only via the `.md` endpoints
+  (`<link rel="alternate">`, `llms.txt`).
 - **No state layer, no DI.** Data is the content collection plus
   `config.json`; request-scoped values come from `Astro.props`,
   `Astro.params`, `Astro.response`, `url`, `request`.
@@ -66,16 +74,16 @@ endpoints: src/pages/**/*.ts export `const GET: APIRoute` and return a Response 
 
 | Path                    | Purpose                                                                                                                                                                                                                                            |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/pages/`            | Routes. `.astro` = page, `.ts` = endpoint (`export const GET: APIRoute`). File path maps to URL; `output: "server"` means no `getStaticPaths`.                                                                                                     |
+| `src/pages/`            | Routes. `.astro` = page, `.ts` = endpoint (`export const GET: APIRoute`). File path maps to URL; `output: "server"` means routes are on-demand unless marked `export const prerender = true`.                                                       |
 | `src/components/`       | Presentational `.astro` components (`PostCard`, `PostArticle`, `Recent`, `Project`, `Role`, `ContactCard`, `NotFound`, `Footer`).                                                                                                                  |
 | `src/layouts/App.astro` | Single HTML shell + all `<head>` meta.                                                                                                                                                                                                             |
 | `src/content.config.ts` | Content collection: `glob()` loader (case-preserving `generateId`), Zod schema, `readEstimate` loader wrapper.                                                                            |
-| `src/lib/`              | Shared TypeScript-only modules: `meta.ts` (`MetaProps`), `rss.ts` (`buildRss`, `escapeXml`, `RssPost`).                                                                                       |
+| `src/lib/`              | Shared TypeScript-only modules: `meta.ts` (`MetaProps`), `rss.ts` (`buildRss`, `escapeXml`, `RssPost`), `avatars.ts` (author avatars by `author` key).                                         |
 | `src/styles/global.css` | Only stylesheet: Tailwind v4 entry (`@import "tailwindcss"`, `@theme` tokens, `.markdown` rules, `--astro-code-*` Shiki variables). Imported only by the layout.                                    |
-| `utils/`                | Content/domain logic: `posts.ts` (`Post`, `toPost()`, `allPosts()`, `recentPosts()`), `copy_post_assets.ts` (post-asset copy step), `readEstimate.ts` + its test, `markdown/` (Sätteri parity plugins), `charts/` (ApexCharts SSR bridge + shared chart options). |
+|`utils/`|Content/domain logic: `posts.ts` (`Post`, `toPost()`, `allPosts()`, `recentPosts()`), `readEstimate.ts` + its test, `markdown/` (Sätteri parity plugins), `charts/` (ApexCharts SSR bridge + shared chart options).|
 | `posts/`                | Markdown source of truth plus per-post assets.                                                                                                                                                                                                     |
 | `public/`               | Static assets served verbatim at `/` (`images/**`, `favicon.ico`, `logo.svg`, `rss-logo.png`, `_headers`).                                                                                                                                         |
-| `dist/`                 | Build output (gitignored): `dist/server/` (worker entry `entry.mjs`, chunks, **generated** `wrangler.json`), `dist/client/` (statics: `public/` copies, `_astro/*.css`, copied `posts/<id>/` assets).                                              |
+| `dist/`                 | Build output (gitignored): `dist/server/` (worker entry `entry.mjs`, chunks, **generated** `wrangler.json`), `dist/client/` (statics: `public/` copies, `_astro/*.css` and optimised images, prerendered `.html` pages and chart snapshots).          |
 
 ## Development Commands
 
@@ -87,7 +95,7 @@ is older):
 | Task           | Command                                         | Notes                                                                                                                                                                                                  |
 | -------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `pnpm dev`     | `astro dev`                                     | Dev server on **http://localhost:4321** (HMR). Binds `[::1]` only — `localhost` works, `127.0.0.1` does not. Daemonises when stdin is not a TTY; manage with `pnpm exec astro dev stop\|status\|logs`. |
-| `pnpm build`   | `astro build && node utils/copy_post_assets.ts` | Writes `dist/` **and** copies post assets — `pnpm build` alone produces deployable output.                                                                                                             |
+|`pnpm build`|`astro build`|Writes deployable output into `dist/` (worker + statics).|
 | `pnpm start`   | `wrangler dev -c dist/server/wrangler.json`     | Serves the built site on **http://localhost:8787** through workerd (the real Workers runtime + `_headers` semantics). Needs a prior `pnpm build`; rebuild after changes.                               |
 | `pnpm test`    | `vitest run`                                    | Vitest 4, co-located `*.test.ts`.                                                                                                                                                                      |
 
@@ -115,10 +123,9 @@ surrounding style by hand.
   as its slot). New components take data as props (`{ post }`, `{ posts }`) rather
   than Markdown-through-children.
 - Frontmatter is **straight-line code**: there is no early `return`, so
-  everything derived from possibly-missing data must be guarded there
-  (`src/pages/posts/[id].astro` falls back to `NOT_FOUND_META` and sets
-  `Astro.response.status = 404`; `Content` is typed via
-  `ReturnType<typeof render>` and only set when an entry exists).
+  everything derived from possibly-missing data must be guarded there.
+  Prerendered routes like `src/pages/posts/[id].astro` throw when a path is
+  missing and rely on `getStaticPaths` to supply every emitted id.
 - Raw HTML only via `set:html` (`<Fragment set:html={icons[icon]} />`).
   Post bodies are no longer rendered via `set:html` — they are the
   `<Content />` component from `render(entry)`.
@@ -256,7 +263,7 @@ surrounding style by hand.
 | File                                      | Why it matters                                                                                                                   |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | `package.json` / `pnpm-workspace.yaml`    | Scripts, dependencies, pnpm 12 policy config.                                                                                  |
-| `astro.config.ts`                         | SSR output, `@astrojs/cloudflare` adapter (`imageService: "passthrough"`, `session: false`), Tailwind, `@/` alias, Sätteri `markdown:` processor wiring. |
+| `astro.config.ts`                         | SSR output, `@astrojs/cloudflare` adapter (`imageService: "compile"`, `session: false`), constrained image layout, `build.format: "file"`, Tailwind, `@/` alias, Sätteri `markdown:` processor wiring. |
 | `wrangler.jsonc`                          | Source-level Wrangler config (name, compat date/flags). The **generated** `dist/server/wrangler.json` is what `pnpm start` uses. |
 | `src/layouts/App.astro`                   | Document shell and every head tag, plus the GoatCounter `count.js` embed.                                                        |
 | `src/lib/meta.ts`                         | `MetaProps` / `NOT_FOUND_META` — change here first when meta changes.                                                            |
@@ -264,9 +271,9 @@ surrounding style by hand.
 | `utils/posts.ts`                          | `Post`, `toPost()`, `allPosts()` (date-desc), `recentPosts()`.                                                                   |
 | `utils/markdown/githubAlerts.ts`          | Sätteri mdast plugin: `> [!NOTE]` etc. → `div.markdown-alert` markup (golden HTML is the contract).                               |
 | `utils/markdown/headingAnchors.ts`        | Sätteri hast plugin: octicon hover-anchors on `h1`–`h6` with ids.                                                                |
-| `src/pages/posts/[id].astro`              | Dynamic post page + 404 branch (`getCollection` + `render(entry)` → `<Content />`).                                               |
+| `src/pages/posts/[id].astro`              | Prerendered post page (`getStaticPaths` emits exact + lowercase ids; `render(entry)` → `<Content />`).                           |
+| `src/middleware.ts`                       | Markdown negotiation for on-demand pages; case-insensitive post URL fallback through the `ASSETS` binding.                       |
 | `src/pages/rss-feed.ts`, `src/lib/rss.ts` | RSS endpoint (via `allPosts()`) and escaped XML builder (`<generator>Astro</generator>`).                                        |
-| `utils/copy_post_assets.ts`               | Post-asset copy into `dist/client/posts/<id>/` (part of `pnpm build`).                                                           |
 | `public/_headers`                         | `/posts/*` caching; `/charts/*` SVG MIME rules.                                                                                  |
 | `utils/charts/ssr.ts`                     | ApexCharts SSR bridge (`renderToHTML` → bare `<svg>`); the only module that may import `apexcharts`.                             |
 | `config.json`                             | Author registry (`authors.kitsonk`).                                                                                             |
@@ -297,7 +304,7 @@ surrounding style by hand.
   `utils/readEstimate.test.ts`, `utils/charts/ssr.test.ts`,
   `utils/charts/options.test.ts`, `src/lib/rss.test.ts`.
 - **Coverage today:** those unit tests. `src/content.config.ts`,
-  `utils/posts.ts`, `utils/markdown/**`, `utils/copy_post_assets.ts`,
+  `utils/posts.ts`, `utils/markdown/**`,
   every endpoint and all `.astro` rendering are untested by
   automation.
 - **Expectation:** keep the existing tests passing and add co-located unit tests

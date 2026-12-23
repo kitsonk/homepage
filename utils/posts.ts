@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "astro";
 import { type CollectionEntry, getCollection } from "astro:content";
 import { readEstimate } from "./readEstimate.ts";
 
@@ -8,7 +9,8 @@ export interface Post {
   author: string;
   href: string;
   tags: string[];
-  hero: { src: string; alt?: string };
+  hero?: ImageMetadata;
+  heroAlt?: string;
   summary: string;
   readEstimate: number;
 }
@@ -22,6 +24,7 @@ export function toPost(entry: CollectionEntry<"posts">): Post {
     href: `/posts/${entry.id}`,
     tags: entry.data.tags,
     hero: entry.data.hero,
+    heroAlt: entry.data.heroAlt,
     summary: entry.data.summary,
     readEstimate: entry.data.readEstimate ?? readEstimate(entry.body ?? ""),
   };

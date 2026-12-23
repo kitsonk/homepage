@@ -1,6 +1,8 @@
 ---
 import config from "@/config.json";
+import { Image } from "astro:assets";
 import type { Post } from "@/utils/posts.ts";
+import { avatars } from "../lib/avatars.ts";
 
 interface Props {
   post: Post;
@@ -8,7 +10,8 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, author, date } = post;
-const { name, title: authorTitle, avatar } = config.authors[author as keyof typeof config["authors"]] ?? { name: "", title: "", avatar: "" };
+const { name, title: authorTitle } = config.authors[author as keyof typeof config["authors"]] ?? { name: "", title: "" };
+const avatar = avatars[author];
 const formatMedium = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
 ---
@@ -18,11 +21,15 @@ const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
       <header class="mb-4 lg:mb-6">
         <address class="flex items-center mb-6 not-italic">
           <div class="inline-flex items-center mr-3 text-sm text-gray-900 dark:text-white">
-            <img
-              class="mr-4 w-16 h-16 rounded-full"
-              src={avatar}
-              alt={`${name} avatar`}
-            />
+            {avatar ? (
+              <Image
+                class="mr-4 w-16 h-16 rounded-full"
+                src={avatar}
+                alt={`${name} avatar`}
+                width={64}
+                height={64}
+              />
+            ) : null}
             <div class="px-4">
               <a
                 href="#"

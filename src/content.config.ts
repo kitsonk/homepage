@@ -32,18 +32,18 @@ const posts = defineCollection({
     pattern: "**/*.md",
     generateId: ({ entry }) => entry.replace(/\.md$/, "").replace(/\/index$/, ""),
   })),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string().min(1),
     date: z.coerce.date(),
     author: z.string().min(1),
     tags: z.array(z.string()).default([]),
-    hero: z.union([z.string(), z.object({ src: z.string(), alt: z.string().optional() })]).optional(),
+    hero: image().optional(),
+    heroAlt: z.string().optional(),
     summary: z.string().optional(),
     description: z.string().optional(),
     readEstimate: z.number().optional(),
-  }).transform(({ hero, summary, description, ...rest }) => ({
+  }).transform(({ summary, description, ...rest }) => ({
     ...rest,
-    hero: typeof hero === "string" ? { src: hero } : hero ?? { src: "" },
     summary: summary ?? description ?? "",
   })),
 });

@@ -16,7 +16,7 @@ rendered server-side as SVG, and there is no first-party client-side JavaScript 
 | Command            | What it does                                                                                 |
 | ------------------ | -------------------------------------------------------------------------------------------- |
 | `pnpm dev`         | Development server with hot reload on <http://localhost:4321> (binds `[::1]` only; stop with `pnpm exec astro dev stop`) |
-| `pnpm build`       | Production build into `dist/` (worker + statics), including the post-asset copy step           |
+| `pnpm build`       | Production build into `dist/` (worker + statics)                                              |
 | `pnpm start`       | Serve the build on <http://localhost:8787> via `wrangler dev` (requires a prior `pnpm build`) |
 | `pnpm build:posts` | Regenerate `posts.json` from `posts/` after adding or editing content                          |
 | `pnpm test`        | Unit tests (Vitest)                                                                           |
@@ -33,7 +33,7 @@ title: "HTTP Speed"
 description: >
   Checking out how fast different runtimes are with the oak framework.
 date: 2024-03-11T12:00:00+10:00
-hero: /posts/http-speed/hero.webp
+hero: ./hero.webp
 summary: >
   Since I was writing recently about getting oak to work under Deno, Deno Deploy, Node.js, Bun
   and Cloudflare Workers, I started to wonder if there would be performance differences.
@@ -43,14 +43,12 @@ tags:
 author: kitsonk
 ---
 
-Post body in Markdown. A directory post's assets are referenced by absolute path, for example
-`![Hero](/posts/http-speed/hero.webp)`.
+Post body in Markdown. A directory post's assets are referenced by relative path, for example
+`![Hero](./hero.webp)`.
 ```
 
 - `title`, `date` and `author` are required; `author` must be a key in `config.json` (currently only `kitsonk`).
 - `summary` is what cards and the RSS feed show; it falls back to `description`.
-- `hero` is a site-absolute URL to an image next to `index.md`; assets in a post directory are copied into the static
-  build and served from `/posts/<id>/<file>` (`index.md` itself is never published).
 - `tags` is optional (defaults to an empty list) and becomes the RSS `<category>` entries.
 
 `posts.json` — the index every page, listing and the RSS feed reads — is generated and committed. After changing
@@ -70,7 +68,7 @@ src/lib/          shared types and helpers (meta, RSS builder, bundled post cont
 src/styles/       global.css — the Tailwind entry point
 posts/            Markdown source of truth, plus per-post assets
 public/           static assets served at / (images, favicon, RSS logo, _headers)
-utils/            post pipeline: reading, building posts.json, post-asset copy, read-time estimate
+utils/            post pipeline: reading, building posts.json, read-time estimate
 astro.config.ts   Astro/Cloudflare adapter and Vite configuration
 ```
 
@@ -86,6 +84,3 @@ client-side (the standard GoatCounter `count.js` embed in `src/layouts/App.astro
 
 - The chart SVGs (`/charts/rps-local`, `/charts/latency-edge`, …) and the RSS feed (`/rss-feed`) are rendered on demand
   from the data and content committed in the repository.
-- Post assets are served by the Workers asset layer with `Cache-Control: public, max-age=0, must-revalidate` and
-  platform-native `ETag`/`304` handling (`public/_headers`). The old `?__frsh_c=` immutable-caching variant is gone —
-  header rules cannot match query strings.

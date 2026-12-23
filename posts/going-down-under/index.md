@@ -7,7 +7,7 @@ summary: >
 tags:
   - travel
   - Australia
-hero: /posts/going-down-under/hero.jpg
+hero: ./hero.jpg
 author: kitsonk
 ---
 
@@ -15,7 +15,7 @@ After over 11 years of calling the UK my home, Simon and I are moving to Austral
 
 <!-- more -->
 
-![Fireworks on the Harbour Bridge in Sydney](/images/Sydney_Fireworks.jpg)
+![Fireworks on the Harbour Bridge in Sydney](../../src/assets/images/Sydney_Fireworks.jpg)
 
 Last year, we traveled for three months and spent about a month in Australia. We really enjoyed our time and met up with
 a few old friends. We had been considering moving away from the UK for a while now and our experience really solidified

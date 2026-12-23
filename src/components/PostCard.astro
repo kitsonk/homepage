@@ -1,20 +1,23 @@
 ---
 import config from "@/config.json";
+import { Image } from "astro:assets";
 import type { Post } from "@/utils/posts.ts";
+import { avatars } from "../lib/avatars.ts";
 
 interface Props {
   post: Post;
 }
 
 const { post } = Astro.props;
-const { hero, href, tags, title, summary, date, readEstimate, author } = post;
-const { name, avatar } = config.authors[author as keyof typeof config["authors"]] ?? { name: "", avatar: "" };
+const { hero, heroAlt, href, tags, title, summary, date, readEstimate, author } = post;
+const { name } = config.authors[author as keyof typeof config["authors"]] ?? { name: "" };
+const avatar = avatars[author];
 const formatMedium = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 ---
 <article class="p-4 bg-white rounded-lg border border-gray-200 shadow-md dark:bg-gray-800 dark:border-gray-700">
-  {hero.src ? (
+  {hero ? (
     <a href={href}>
-      <img class="mb-5 rounded-lg" src={hero.src} alt={hero.alt} />
+      <Image class="mb-5 rounded-lg" src={hero} alt={heroAlt ?? ""} width={400} />
     </a>
   ) : null}
   {tags ? (
@@ -31,11 +34,15 @@ const formatMedium = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
     </p>
   ) : null}
   <div class="flex items-center space-x-4">
-    <img
-      class="w-10 h-10 rounded-full"
-      src={avatar}
-      alt={`${name} avatar`}
-    />
+    {avatar ? (
+      <Image
+        class="w-10 h-10 rounded-full"
+        src={avatar}
+        alt={`${name} avatar`}
+        width={40}
+        height={40}
+      />
+    ) : null}
     <div class="font-medium dark:text-white">
       <div>{name}</div>
       <div class="text-sm font-normal text-gray-500 dark:text-gray-400">

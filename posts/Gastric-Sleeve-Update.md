@@ -13,7 +13,7 @@ author: kitsonk
 A while ago, [I wrote about my Gastric Sleeve surgery](./Gastric-Sleeve-Weight-Loss), and figured it was about time to
 provide an update. So 7 months on, and where am I at?
 
-![Weight loss from FEb 2011 to Sep 2011 chart](/images/Weight-Loss-Update.png)
+![Weight loss from FEb 2011 to Sep 2011 chart](../src/assets/images/Weight-Loss-Update.png)
 
 While I have had a few gaps in my recording of my weight, you can see as I am approach my target of 195 lbs (88.5
 kg/13st 13lbs), there has been a general flattening of the weight loss, which hopefully will allow me to stay right

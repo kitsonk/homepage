@@ -2,7 +2,7 @@
 title: "JSR first impressions"
 description: Initial impressions of the JSR registry.
 date: 2024-02-12T12:00:00+10:00
-hero: /posts/jsr-first-impressions/hero.png
+hero: ./hero.png
 summary: >
   JSR is a new package repository being introduced by the team at Deno that aims
   to solve many problems in the Javascript eco-system. I was invited to take
@@ -18,7 +18,7 @@ author: kitsonk
 [JSR](https://jsr.io) is a new package repository being introduced by the team at Deno that aims to solve many problems
 in the Javascript eco-system. I was invited to take part in very early access to it and want to share my impressions.
 
-![Dinosaur unboxing the letters JSR](/posts/jsr-first-impressions/hero.png)
+![Dinosaur unboxing the letters JSR](./hero.png)
 
 ## A bit of history
 
@@ -188,14 +188,14 @@ through the npm-ecosystem, all in one place.
 
 This is what the oak package landing page looks like on JSR:
 
-![Screenshot of the landing page for the oak package on jsr.io](/images/overview.png)
+![Screenshot of the landing page for the oak package on jsr.io](../../src/assets/images/overview.png)
 
 Because I have a module JSDoc block in the main entrypoint of oak, it is displaying that as the main document versus the
 README. If it wasn't present, it would have displayed the README instead.
 
 There are instructions on how to install a package under npm (or other npm-ecosystem package managers):
 
-![Installation instructions for oak on npm](/images/npm_install.png)
+![Installation instructions for oak on npm](../../src/assets/images/npm_install.png)
 
 The instructions work, but the problem is that the code published to oak doesn't support Node.js yet. While I do publish
 [oak to npm directly](https://www.npmjs.com/package/@oakserver/oak) at the moment and that version works and is tested
@@ -206,12 +206,12 @@ both runtimes under the single JSR version.
 One of the great thing we experimented with on `deno.land/x` but had a hard time getting right appears to have been
 integrated directly in JSR, the ability to search for symbols:
 
-![Searching for "router" on oak](/images/symbol_search.png)
+![Searching for "router" on oak](../../src/assets/images/symbol_search.png)
 
 Here is the view of the dependencies for oak on JSR, where you express all your dependencies as code including the
 semver constraints which is automatically analyzed when you publish:
 
-![List of dependencies for oak](/images/dependencies.png)
+![List of dependencies for oak](../../src/assets/images/dependencies.png)
 
 There is clearly an opportunity here to further enrich this with other data like if the dependency is current, or what
 are the changes the semver actually resolves to.
@@ -219,12 +219,12 @@ are the changes the semver actually resolves to.
 You also get a view of the versions published on the registry of a package, because I am the owner of the package, I
 also have the ability to "yank" a version:
 
-![The versions of oak published on JSR](/images/versions.png)
+![The versions of oak published on JSR](../../src/assets/images/versions.png)
 
 The auto-generation of documentation was one of the most rewarding things I worked on for `deno.land/x` and I love that
 it has continued through to JSR:
 
-![Documentation of oak's Application class on JSR](/images/documentation.png)
+![Documentation of oak's Application class on JSR](../../src/assets/images/documentation.png)
 
 When embraced, this is a huge boost to developer productivity. It also makes the package maintainers life a lot easier,
 where you worry about writing your code and the same mechanism uplifting the developer experience in the IDE becomes the

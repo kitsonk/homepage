@@ -9,7 +9,7 @@ test("buildRss - escapes text and emits a valid pubDate", () => {
     author: "kitsonk",
     href: "/posts/x",
     tags: ["a&b", "<tag>"],
-    hero: { src: "/posts/x/hero.webp" },
+    hero: { src: "/_astro/hero.webp" },
     summary: "Summary & <more>",
     readEstimate: 3,
   }]);
@@ -19,4 +19,18 @@ test("buildRss - escapes text and emits a valid pubDate", () => {
   expect(xml).toContain("<category>&lt;tag&gt;</category>");
   expect(xml).not.toContain("<C>");
   expect(xml).toContain("<pubDate>Mon, 11 Mar 2024 02:00:00 GMT</pubDate>");
+  expect(xml).toContain('<media:content medium="image" url="https://kitsonkelly.com/_astro/hero.webp"></media:content>');
+});
+
+test("buildRss - omits media:content when a post has no hero", () => {
+  const xml = buildRss([{
+    id: "x",
+    title: "No hero",
+    date: "2024-03-11T02:00:00.000Z",
+    author: "kitsonk",
+    href: "/posts/x",
+    summary: "Summary",
+    readEstimate: 2,
+  }]);
+  expect(xml).not.toContain("<media:content");
 });

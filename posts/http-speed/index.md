@@ -3,7 +3,7 @@ title: "HTTP Speed"
 description: >
   Checking out how fast different runtimes are with the oak framework.
 date: 2024-03-11T12:00:00+10:00
-hero: /posts/http-speed/hero.webp
+hero: ./hero.webp
 summary: >
   Since I was writing recently about getting oak to work under Deno, Deno
   Deploy, Node.js, Bun and Cloudflare Workers, I started to wonder if there
@@ -23,7 +23,7 @@ Since I was [writing recently](./the-usual-suspects) about getting oak to work u
 [Cloudflare Workers](https://workers.cloudflare.com/), I started to wonder if there would be performance differences.
 Well I found out.
 
-![Runners at the starting blocks featuring an anthropomorphic Chinese dumpling, a cartoon brontosaurus, a construction worker in hi-viz, and a turtle wearing flight goggles](/posts/http-speed/hero.webp)
+![Runners at the starting blocks featuring an anthropomorphic Chinese dumpling, a cartoon brontosaurus, a construction worker in hi-viz, and a turtle wearing flight goggles](./hero.webp)
 
 ## Approach and method
 

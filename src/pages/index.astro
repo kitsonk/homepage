@@ -1,11 +1,19 @@
 ---
+export const prerender = true;
+
+import { getImage } from "astro:assets";
 import App from "../layouts/App.astro";
 import Footer from "../components/Footer.astro";
 import PostCard from "../components/PostCard.astro";
 import Project from "../components/Project.astro";
 import { allPosts, recentPosts } from "@/utils/posts.ts";
 import type { MetaProps } from "../lib/meta.ts";
+import heroBg from "../assets/images/bg_green.jpg";
+import dojoLogo from "../assets/images/projects/dojo.png";
+import oakLogo from "../assets/images/projects/oak.png";
+import hotLogo from "../assets/images/projects/h-o-t.png";
 const posts = await allPosts();
+const heroBackground = await getImage({ src: heroBg, width: 1920, quality: 75, layout: "none" });
 
 const meta: MetaProps = {
   title: "7 foot tall cactus",
@@ -14,7 +22,7 @@ const meta: MetaProps = {
 };
 ---
 <App meta={meta}>
-  <section class="bg-hero-pattern bg-no-repeat bg-cover bg-center bg-gray-700 bg-blend-multiply">
+  <section class="bg-no-repeat bg-cover bg-center bg-gray-700 bg-blend-multiply" style={`background-image: url(${heroBackground.src})`}>
     <div class="relative py-8 px-4 mx-auto max-w-screen-xl text-white lg:py-16 z-0">
       <div class="mb-6 max-w-screen-lg lg:mb-0">
         <h1 class="font-header mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl lg:text-6xl">
@@ -108,7 +116,7 @@ const meta: MetaProps = {
       </Project>
         <Project
           title="oak"
-          logo="/images/projects/oak.png"
+          logo={oakLogo}
           href="https://oakserver.org/"
         >
         The most popular server middleware framework for Deno. Adapting a lot of concepts from Express or koa.
@@ -130,7 +138,7 @@ const meta: MetaProps = {
       </Project>
         <Project
           title="Dojo"
-          logo="/images/projects/dojo.png"
+          logo={dojoLogo}
           href="https://dojo.io"
         >
         Former project lead, taking the "legacy" Dojo Toolkit and re-inventing it as a modern
@@ -138,7 +146,7 @@ const meta: MetaProps = {
       </Project>
         <Project
           title="entente"
-          logo="/images/projects/h-o-t.png"
+          logo={hotLogo}
           href="https://github.com/h-o-t/entente"
         >
         A convention testing framework for JavaScript/TypeScript.

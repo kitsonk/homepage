@@ -5,7 +5,7 @@ summary: >
   I got the opportunity to attend TSConf 2018. It was the worlds first focused
   conference on TypeScript and the lead organiser was my former employer
   SitePen.
-hero: /images/TSConf_Sign_hero.jpeg
+hero: ../src/assets/images/TSConf_Sign_hero.jpeg
 tags:
   - conference
   - technology
@@ -21,7 +21,7 @@ attend to see the outcome.
 
 <!-- more -->
 
-![Entrance to TSConf at Axis in Seattle](/images/TSConf_Sign.jpg)
+![Entrance to TSConf at Axis in Seattle](../src/assets/images/TSConf_Sign.jpg)
 
 ## Keynote - Anders Hejlsberg
 
@@ -63,7 +63,7 @@ in a lot of ways, some problems are significantly easier to solve when you start
 data are cleanly separated. Hearing Anders say some of the things that I had thought for a long time was really
 interesting.
 
-![Slide equating recursive types to an infinite stack of turtles supporting the Earth](/images/Turtles.jpg)
+![Slide equating recursive types to an infinite stack of turtles supporting the Earth](../src/assets/images/Turtles.jpg)
 
 Probably one of the most fun and interesting moments of Anders is when he talked about recursive types. He had indicated
 that the team had struggled with it and felt that maybe they were missing something, that there has to be a solution to
@@ -73,7 +73,7 @@ about five _turtles_ deep before it cuts off. Anders then said that in practice 
 that had caused a problem, until recently, and someone had some crazy JSON type that was about 10 _turtles_ deep where
 it changed and was wondering why TypeScript wasn't catching errors in it.
 
-![A slide showing a nun with a ruler and talking about strict mode in TypeScript](/images/Strict_TypeScript.jpg)
+![A slide showing a nun with a ruler and talking about strict mode in TypeScript](../src/assets/images/Strict_TypeScript.jpg)
 
 Anders touched on a part of TypeScript I have always been a fan of, the strictness. Over the last several versions of
 TypeScript greater and greater levels of type checking and adherence have been introduced. The continue to do analysis
@@ -179,7 +179,7 @@ I of course have a soft spot for Sarah Highley ([@codingchaos](https://twitter.c
 to work at SitePen and been quite proud that we had her join the team. Now that I have left SitePen, it is really good
 to see that she is continuing to challenge herself and do more public speaking.
 
-![Slide showing cartoons of the Caveman Coder, The Intern Horde and the Inventor](/images/Milestone_Monsters.jpg)
+![Slide showing cartoons of the Caveman Coder, The Intern Horde and the Inventor](../src/assets/images/Milestone_Monsters.jpg)
 
 Sarah's talk focused on two main areas, first that TypeScript really allows us to design APIs not only for ourselves,
 but other developers. She adapted some of the _monsters_ from the [MileStone Mayhem](https://milestonemayhem.com/) game
@@ -196,7 +196,7 @@ applications that aren't accessible to certain people, but that is what we often
 
 ## End-to-End Type Safety with Swagger and TypeScript – Mohsen Azimi
 
-![A slide showing the server and the client with a crying emoji in the middle, titled The Lost Types](/images/Lost_Types.jpg)
+![A slide showing the server and the client with a crying emoji in the middle, titled The Lost Types](../src/assets/images/Lost_Types.jpg)
 
 Mohsen ([@mohsen\_\_\_\_](https://twitter.com/mohsen____)) is from Lyft and was talking about the challenges of rapidly
 changing server side APIs, but then introducing breaking changes in the client code. One of the things Lyft did rather
@@ -230,7 +230,7 @@ diversity in the topics and these even came from those who were speaking from th
 ([@radokirov](https://twitter.com/radokirov)) and Bowen ([bowenni](https://github.com/bowenni)) are both formally part
 of the Angular team, their day to day jobs are to help manage TypeScript usage at Google.
 
-![A slide showing the current usage of TypeScript at Google](/images/Google_Usage_TypeScript.jpg)
+![A slide showing the current usage of TypeScript at Google](../src/assets/images/Google_Usage_TypeScript.jpg)
 
 Rado explained how that the way Google develop code has some advantages and disadvantages and that their job of
 maitaining the usage of the language in the organisation has some unique challenges. Google has a gigantic mono repo and
@@ -270,7 +270,7 @@ language service to make some of the refactorings of code easier, especially whe
 application is called [tsetse](https://github.com/alexeagle/tsetse) which they use to fix or refactor known patterns of
 code and generate changes which are then submitted to the code owners for acceptance.
 
-![Graph showing the utility of tsetse, users say that 21% of errors detected by tsetse would have been found in production](/images/tsetse.jpg)
+![Graph showing the utility of tsetse, users say that 21% of errors detected by tsetse would have been found in production](../src/assets/images/tsetse.jpg)
 
 The team did a survey of the users, to understand if the higher-order static analysis was actually adding value or just
 noise. While there was likely 24% of errors that wouldn't have gotten past code review, the majority of issues would not
@@ -355,7 +355,7 @@ asked questions of a panel from the TypeScript team. The panel included Mohamed
 ([@fdsmars](https://twitter.com/fdsmars)), Ryan ([@SeaRyanC](https://twitter.com/SeaRyanC)), Anders
 ([@ahejlsberg](https://twitter.com/ahejlsberg)) and Daniel ([@drosenwasser](https://twitter.com/drosenwasser)).
 
-![A picture of Mohamed, Ryan, Anders and Daniel](/images/TypeScript_Team.jpg)
+![A picture of Mohamed, Ryan, Anders and Daniel](../src/assets/images/TypeScript_Team.jpg)
 
 There was a fair amount of insight and ideas floating around on the panel. Some interesting things I picked up during
 the QA where:

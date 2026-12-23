@@ -2,7 +2,7 @@
 title: "A Year in Deno Land"
 description: Reflections on working full-time on Deno for a year.
 date: 2021-09-05T12:00:00+10:00
-hero: /posts/a-year-in-deno-land/hero.png
+hero: ./hero.png
 summary: >
   I started working full time on Deno on the 21st of September 2020 and wanted
   to share some of my thoughts.

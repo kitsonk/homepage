@@ -5,7 +5,7 @@
   "packageManager": "pnpm@12.16.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node utils/copy_post_assets.ts",
+    "build": "astro build",
     "start": "wrangler dev -c dist/server/wrangler.json",
     "test": "vitest run"
   },
