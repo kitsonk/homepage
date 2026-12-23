@@ -4,6 +4,7 @@
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "scripts": {
+    "cli": "node cli/index.ts",
     "dev": "astro dev",
     "build": "astro build",
     "start": "wrangler dev -c dist/server/wrangler.json",
@@ -19,7 +20,10 @@
     "tailwindcss": "^4.2.4"
   },
   "devDependencies": {
+    "@bomb.sh/router": "^0.8.2",
+    "@clack/prompts": "^1.9.0",
     "@types/node": "^24.2.0",
+    "valibot": "^1.6.0",
     "vitest": "^4",
     "wrangler": "^4.156.2"
   }

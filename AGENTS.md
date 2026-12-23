@@ -81,6 +81,7 @@ endpoints: src/pages/**/*.ts export `const GET: APIRoute` and return a Response 
 | `src/lib/`              | Shared TypeScript-only modules: `meta.ts` (`MetaProps`), `rss.ts` (`buildRss`, `escapeXml`, `RssPost`), `avatars.ts` (author avatars by `author` key).                                         |
 | `src/styles/global.css` | Only stylesheet: Tailwind v4 entry (`@import "tailwindcss"`, `@theme` tokens, `.markdown` rules, `--astro-code-*` Shiki variables). Imported only by the layout.                                    |
 |`utils/`|Content/domain logic: `posts.ts` (`Post`, `toPost()`, `allPosts()`, `recentPosts()`), `readEstimate.ts` + its test, `markdown/` (Sätteri parity plugins), `charts/` (ApexCharts SSR bridge + shared chart options).|
+| `cli/`                  | Dev-only content CLI (`pnpm cli`): `post new` scaffolds `posts/<slug>/index.md` (flags or interactive prompts). Never imported by `src/` or `utils/`. |
 | `posts/`                | Markdown source of truth plus per-post assets.                                                                                                                                                                                                     |
 | `public/`               | Static assets served verbatim at `/` (`images/**`, `favicon.ico`, `logo.svg`, `rss-logo.png`, `_headers`).                                                                                                                                         |
 | `dist/`                 | Build output (gitignored): `dist/server/` (worker entry `entry.mjs`, chunks, **generated** `wrangler.json`), `dist/client/` (statics: `public/` copies, `_astro/*.css` and optimised images, prerendered `.html` pages and chart snapshots).          |
@@ -96,6 +97,7 @@ is older):
 | -------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `pnpm dev`     | `astro dev`                                     | Dev server on **http://localhost:4321** (HMR). Binds `[::1]` only — `localhost` works, `127.0.0.1` does not. Daemonises when stdin is not a TTY; manage with `pnpm exec astro dev stop\|status\|logs`. |
 |`pnpm build`|`astro build`|Writes deployable output into `dist/` (worker + statics).|
+| `pnpm cli` | `node cli/index.ts` | Content CLI: `pnpm cli post new` scaffolds `posts/<slug>/index.md` (flags, or interactive prompts when stdin is a TTY). |
 | `pnpm start`   | `wrangler dev -c dist/server/wrangler.json`     | Serves the built site on **http://localhost:8787** through workerd (the real Workers runtime + `_headers` semantics). Needs a prior `pnpm build`; rebuild after changes.                               |
 | `pnpm test`    | `vitest run`                                    | Vitest 4, co-located `*.test.ts`.                                                                                                                                                                      |
 
@@ -110,6 +112,10 @@ for just-published Cloudflare packages). Markdown deps are
 `.npmrc`. There is no formatter or linter wired (the Deno fmt/lint gates left
 with `deno.json`; a Biome/`astro check` setup is a deferred follow-up) — match
 surrounding style by hand.
+
+CLI dependencies are devDependencies used only by `cli/`: `@bomb.sh/router`
+(routing, flags, help; Standard Schema), `@clack/prompts` (prompts), and
+`valibot` (flag validation). Never import them from `src/` or `utils/`.
 
 ## Code Conventions & Common Patterns
 
@@ -292,6 +298,10 @@ surrounding style by hand.
   `dist/server/wrangler.json` (worker entry + `assets.directory: ../client`,
   `nodejs_compat`, asset fallback). Deploy is handled by a separate
   staging/cutover workstream — do not bind kitsonk.com from this repo's tooling.
+- **CLI (`cli/`):** dev-only, run with `pnpm cli` (`node cli/index.ts`).
+  Node-native TypeScript — no enums, namespaces or parameter properties, and
+  relative imports carry `.ts`. Flag validation uses valibot (Standard Schema);
+  the content collection stays on `astro/zod`.
 - Editor: any TS-aware editor against `tsconfig.json` (`astro/tsconfigs/strict`,
   `types: ["node", "vite/client"]`, `allowImportingTsExtensions`).
 
@@ -300,13 +310,14 @@ surrounding style by hand.
 - **Framework:** Vitest 4. Co-located `<module>.test.ts`,
   `test("<fn> - <case>", () => {})`, `expect(...)` from `vitest`. No mocking, no
   table-driven cases in the repo yet — follow the existing single-test style.
-- **Run:** `pnpm test`. Four test files today (5 tests):
+- **Run:** `pnpm test`. Six test files today:
   `utils/readEstimate.test.ts`, `utils/charts/ssr.test.ts`,
-  `utils/charts/options.test.ts`, `src/lib/rss.test.ts`.
-- **Coverage today:** those unit tests. `src/content.config.ts`,
-  `utils/posts.ts`, `utils/markdown/**`,
-  every endpoint and all `.astro` rendering are untested by
-  automation.
+  `utils/charts/options.test.ts`, `src/lib/rss.test.ts`,
+  `src/lib/markdown.test.ts`, `cli/post.test.ts`.
+- **Coverage today:** those unit tests, including `cli/post.ts` helpers and
+  writer. `src/content.config.ts`, `utils/posts.ts`, `utils/markdown/**`, the
+  CLI prompts/router integration, every endpoint and all `.astro` rendering are
+  untested by automation.
 - **Expectation:** keep the existing tests passing and add co-located unit tests
   for new pure logic in `utils/`/`src/lib/`. Behaviour of routes, endpoints,
   RSS, caching headers and markup is verified by smoke runs, not unit tests.
