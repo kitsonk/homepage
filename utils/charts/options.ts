@@ -30,7 +30,8 @@ export interface BarChartOptions {
  * bottom, transparent plot background.
  */
 export function barChartOptions({ name, labels, data, color }: BarChartOptions): ApexChartOptions {
-  if (labels.length !== data.length) throw new Error(`barChartOptions: ${labels.length} labels for ${data.length} values`);
+  if (labels.length !== data.length)
+    throw new Error(`barChartOptions: ${labels.length} labels for ${data.length} values`);
   return {
     chart: {
       type: "bar",

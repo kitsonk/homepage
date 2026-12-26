@@ -4,6 +4,9 @@
   "exclude": ["dist"],
   "compilerOptions": {
     "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": ["./*"]
+    },
     "types": ["node", "vite/client"]
   }
 }

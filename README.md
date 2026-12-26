@@ -13,13 +13,15 @@ rendered server-side as SVG, and there is no first-party client-side JavaScript 
 
 ## Commands
 
-| Command            | What it does                                                                                 |
-| ------------------ | -------------------------------------------------------------------------------------------- |
-| `pnpm dev`         | Development server with hot reload on <http://localhost:4321> (binds `[::1]` only; stop with `pnpm exec astro dev stop`) |
-| `pnpm cli`         | Content CLI: `pnpm cli post new` scaffolds a post (`pnpm cli post new --help` lists flags)    |
-| `pnpm build`       | Production build into `dist/` (worker + statics)                                              |
-| `pnpm start`       | Serve the build on <http://localhost:8787> via `wrangler dev` (requires a prior `pnpm build`) |
-| `pnpm test`        | Unit tests (Vitest)                                                                           |
+| Command       | What it does                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`    | Development server with hot reload on <http://localhost:4321> (binds `[::1]` only; stop with `pnpm exec astro dev stop`) |
+| `pnpm cli`    | Content CLI: `pnpm cli post new` scaffolds a post (`pnpm cli post new --help` lists flags)                               |
+| `pnpm check`  | Type-check (`astro check`) plus Biome formatting, linting and import sorting                                             |
+| `pnpm format` | Apply Biome formatting, safe lint fixes and import sorting                                                               |
+| `pnpm build`  | Production build into `dist/` (worker + statics)                                                                         |
+| `pnpm start`  | Serve the build on <http://localhost:8787> via `wrangler dev` (requires a prior `pnpm build`)                            |
+| `pnpm test`   | Unit tests (Vitest)                                                                                                      |
 
 ## Writing a post
 

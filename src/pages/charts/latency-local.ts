@@ -9,12 +9,7 @@ export const GET: APIRoute = () =>
     barChartOptions({
       name: "Avg Latency (ms)",
       color: "#788746",
-      labels: [
-        "Deno 1.41.2",
-        "Bun 1.0.30",
-        "Node.js 20.11.1",
-        "Node.js 21.6.2",
-      ],
+      labels: ["Deno 1.41.2", "Bun 1.0.30", "Node.js 20.11.1", "Node.js 21.6.2"],
       data: [13.54, 12.17, 40.26, 33.06],
     }),
   );

@@ -9,10 +9,7 @@ export const GET: APIRoute = () =>
     barChartOptions({
       name: "Avg Request per Second",
       color: "#F6D608",
-      labels: [
-        "Deno Deploy",
-        "Cloudflare Workers",
-      ],
+      labels: ["Deno Deploy", "Cloudflare Workers"],
       data: [2735, 924],
     }),
   );

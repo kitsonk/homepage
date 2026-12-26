@@ -8,7 +8,7 @@ canonical: "https://kitsonkelly.com/about"
 
 Hi, I'm Kit. I am a husband. I am a father. I am a technologist. I have lots of opinions. I work on M&A due diligence.
 
-The site is named *7 foot tall cactus* which is a reference to me being my High School mascot, which was a 7 foot tall cactus outfit.
+The site is named _7 foot tall cactus_ which is a reference to me being my High School mascot, which was a 7 foot tall cactus outfit.
 
 ## Life and Family
 

@@ -1,18 +1,20 @@
 import type { APIRoute } from "astro";
-import { buildFrontmatter, markdownResponse } from "../lib/markdown.ts";
 import { allPosts, recentPosts } from "@/utils/posts.ts";
+import { buildFrontmatter, markdownResponse } from "../lib/markdown.ts";
 
 export const GET: APIRoute = async () => {
   const posts = await allPosts();
-  const items = recentPosts(posts).map((post) => {
-    const link = `- [${post.title}](https://kitsonkelly.com/posts/${post.id}.md) (${post.date.toISOString().slice(0, 10)})`;
-    return post.summary ? `${link}: ${post.summary}` : link;
-  }).join("\n");
-  const body = buildFrontmatter({
+  const items = recentPosts(posts)
+    .map((post) => {
+      const link = `- [${post.title}](https://kitsonkelly.com/posts/${post.id}.md) (${post.date.toISOString().slice(0, 10)})`;
+      return post.summary ? `${link}: ${post.summary}` : link;
+    })
+    .join("\n");
+  const body = `${buildFrontmatter({
     title: "7 foot tall cactus",
     description: "The homepage of Kitson P. Kelly.",
     canonical: "https://kitsonkelly.com/",
-  }) + `# 7 foot tall cactus
+  })}# 7 foot tall cactus
 
 Hi, I'm Kit.
 

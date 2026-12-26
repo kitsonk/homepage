@@ -2,8 +2,8 @@ import { expect, test } from "vitest";
 import { readEstimate } from "./readEstimate.ts";
 
 test("readEstimate - basic", () => {
-    const actual = readEstimate(
-      `Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh
+  const actual = readEstimate(
+    `Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh
         euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad
         minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut
         aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in
@@ -61,6 +61,6 @@ test("readEstimate - basic", () => {
         continuar payar custosi traductores. It solmen va esser necessi far uniform
         grammatica, pronunciation e plu sommun paroles.
         `,
-    );
+  );
   expect(actual).toBe(3);
 });

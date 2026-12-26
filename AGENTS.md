@@ -72,19 +72,19 @@ endpoints: src/pages/**/*.ts export `const GET: APIRoute` and return a Response 
 
 ## Key Directories
 
-| Path                    | Purpose                                                                                                                                                                                                                                            |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/pages/`            | Routes. `.astro` = page, `.ts` = endpoint (`export const GET: APIRoute`). File path maps to URL; `output: "server"` means routes are on-demand unless marked `export const prerender = true`.                                                       |
-| `src/components/`       | Presentational `.astro` components (`PostCard`, `PostArticle`, `Recent`, `Project`, `Role`, `ContactCard`, `NotFound`, `Footer`).                                                                                                                  |
-| `src/layouts/App.astro` | Single HTML shell + all `<head>` meta.                                                                                                                                                                                                             |
-| `src/content.config.ts` | Content collection: `glob()` loader (case-preserving `generateId`), Zod schema, `readEstimate` loader wrapper.                                                                            |
-| `src/lib/`              | Shared TypeScript-only modules: `meta.ts` (`MetaProps`), `rss.ts` (`buildRss`, `escapeXml`, `RssPost`), `avatars.ts` (author avatars by `author` key).                                         |
-| `src/styles/global.css` | Only stylesheet: Tailwind v4 entry (`@import "tailwindcss"`, `@theme` tokens, `.markdown` rules, `--astro-code-*` Shiki variables). Imported only by the layout.                                    |
-|`utils/`|Content/domain logic: `posts.ts` (`Post`, `toPost()`, `allPosts()`, `recentPosts()`), `readEstimate.ts` + its test, `markdown/` (Sätteri parity plugins), `charts/` (ApexCharts SSR bridge + shared chart options).|
-| `cli/`                  | Dev-only content CLI (`pnpm cli`): `post new` scaffolds `posts/<slug>/index.md` (flags or interactive prompts). Never imported by `src/` or `utils/`. |
-| `posts/`                | Markdown source of truth plus per-post assets.                                                                                                                                                                                                     |
-| `public/`               | Static assets served verbatim at `/` (`images/**`, `favicon.ico`, `logo.svg`, `rss-logo.png`, `_headers`).                                                                                                                                         |
-| `dist/`                 | Build output (gitignored): `dist/server/` (worker entry `entry.mjs`, chunks, **generated** `wrangler.json`), `dist/client/` (statics: `public/` copies, `_astro/*.css` and optimised images, prerendered `.html` pages and chart snapshots).          |
+| Path                    | Purpose                                                                                                                                                                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/pages/`            | Routes. `.astro` = page, `.ts` = endpoint (`export const GET: APIRoute`). File path maps to URL; `output: "server"` means routes are on-demand unless marked `export const prerender = true`.                                                |
+| `src/components/`       | Presentational `.astro` components (`PostCard`, `PostArticle`, `Recent`, `Project`, `Role`, `ContactCard`, `NotFound`, `Footer`).                                                                                                            |
+| `src/layouts/App.astro` | Single HTML shell + all `<head>` meta.                                                                                                                                                                                                       |
+| `src/content.config.ts` | Content collection: `glob()` loader (case-preserving `generateId`), Zod schema, `readEstimate` loader wrapper.                                                                                                                               |
+| `src/lib/`              | Shared TypeScript-only modules: `meta.ts` (`MetaProps`), `rss.ts` (`buildRss`, `escapeXml`, `RssPost`), `avatars.ts` (author avatars by `author` key).                                                                                       |
+| `src/styles/global.css` | Only stylesheet: Tailwind v4 entry (`@import "tailwindcss"`, `@theme` tokens, `.markdown` rules, `--astro-code-*` Shiki variables). Imported only by the layout.                                                                             |
+| `utils/`                | Content/domain logic: `posts.ts` (`Post`, `toPost()`, `allPosts()`, `recentPosts()`), `readEstimate.ts` + its test, `markdown/` (Sätteri parity plugins), `charts/` (ApexCharts SSR bridge + shared chart options).                          |
+| `cli/`                  | Dev-only content CLI (`pnpm cli`): `post new` scaffolds `posts/<slug>/index.md` (flags or interactive prompts). Never imported by `src/` or `utils/`.                                                                                        |
+| `posts/`                | Markdown source of truth plus per-post assets.                                                                                                                                                                                               |
+| `public/`               | Static assets served verbatim at `/` (`images/**`, `favicon.ico`, `logo.svg`, `rss-logo.png`, `_headers`).                                                                                                                                   |
+| `dist/`                 | Build output (gitignored): `dist/server/` (worker entry `entry.mjs`, chunks, **generated** `wrangler.json`), `dist/client/` (statics: `public/` copies, `_astro/*.css` and optimised images, prerendered `.html` pages and chart snapshots). |
 
 ## Development Commands
 
@@ -93,13 +93,15 @@ TypeScript execution for `utils/*.ts`; a Node 26 toolchain lives at
 `~/.hermes/tools/node-26.12.1-darwin-arm64` on Kitson's Mac if the shell default
 is older):
 
-| Task           | Command                                         | Notes                                                                                                                                                                                                  |
-| -------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pnpm dev`     | `astro dev`                                     | Dev server on **http://localhost:4321** (HMR). Binds `[::1]` only — `localhost` works, `127.0.0.1` does not. Daemonises when stdin is not a TTY; manage with `pnpm exec astro dev stop\|status\|logs`. |
-|`pnpm build`|`astro build`|Writes deployable output into `dist/` (worker + statics).|
-| `pnpm cli` | `node cli/index.ts` | Content CLI: `pnpm cli post new` scaffolds `posts/<slug>/index.md` (flags, or interactive prompts when stdin is a TTY). |
-| `pnpm start`   | `wrangler dev -c dist/server/wrangler.json`     | Serves the built site on **http://localhost:8787** through workerd (the real Workers runtime + `_headers` semantics). Needs a prior `pnpm build`; rebuild after changes.                               |
-| `pnpm test`    | `vitest run`                                    | Vitest 4, co-located `*.test.ts`.                                                                                                                                                                      |
+| Task          | Command                                            | Notes                                                                                                                                                                                                  |
+| ------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`    | `astro dev`                                        | Dev server on **http://localhost:4321** (HMR). Binds `[::1]` only — `localhost` works, `127.0.0.1` does not. Daemonises when stdin is not a TTY; manage with `pnpm exec astro dev stop\|status\|logs`. |
+| `pnpm build`  | `astro build`                                      | Writes deployable output into `dist/` (worker + statics).                                                                                                                                              |
+| `pnpm check`  | `biome check --error-on-warnings . && astro check` | Type-checks `.ts`/`.astro` (`@astrojs/check` + TypeScript) and enforces Biome formatting, linting and import sorting (warnings fail too).                                                              |
+| `pnpm format` | `biome check --write .`                            | Applies Biome formatting, safe lint fixes and import sorting.                                                                                                                                          |
+| `pnpm cli`    | `node cli/index.ts`                                | Content CLI: `pnpm cli post new` scaffolds `posts/<slug>/index.md` (flags, or interactive prompts when stdin is a TTY).                                                                                |
+| `pnpm start`  | `wrangler dev -c dist/server/wrangler.json`        | Serves the built site on **http://localhost:8787** through workerd (the real Workers runtime + `_headers` semantics). Needs a prior `pnpm build`; rebuild after changes.                               |
+| `pnpm test`   | `vitest run`                                       | Vitest 4, co-located `*.test.ts`.                                                                                                                                                                      |
 
 Dependencies: pnpm 12 (`pnpm-lock.yaml`, `pnpm-workspace.yaml` carries pnpm
 policy: `allowBuilds` for esbuild/workerd, a scoped `minimumReleaseAgeExclude`
@@ -109,9 +111,9 @@ for just-published Cloudflare packages). Markdown deps are
 `@astrojs/markdown-satteri` does not re-export). `.npmrc` still carries a
 `@jsr` registry scope, but no JSR packages are currently consumed — the old
 `@std/front-matter` / `@deno/gfm` / `prismjs` deps are gone. Never hand-edit
-`.npmrc`. There is no formatter or linter wired (the Deno fmt/lint gates left
-with `deno.json`; a Biome/`astro check` setup is a deferred follow-up) — match
-surrounding style by hand.
+`.npmrc`. `pnpm check` gates types (`astro check`) and formatting/linting
+(`biome check`; config in `biome.json`; `public/` static assets excluded);
+`pnpm format` applies Biome's fixes. VS Code settings use the Biome extension.
 
 CLI dependencies are devDependencies used only by `cli/`: `@bomb.sh/router`
 (routing, flags, help; Standard Schema), `@clack/prompts` (prompts), and
@@ -146,10 +148,10 @@ CLI dependencies are devDependencies used only by `cli/`: `@bomb.sh/router`
   `@/` for root crossings (`@/utils/posts.ts`, `@/config.json`); bare specifiers
   for dependencies (`astro`, `astro:content`, `astro/loaders`, `astro/zod`,
   `satteri`, `@astrojs/markdown-satteri`). Always include
-  the `.ts`/`.astro` extension.
-- Types shared with routes or tests live in `.ts`, never `.astro` (no
-  type-checker reads `.astro`): `MetaProps`, `NOT_FOUND_META`, `RssPost`,
-  `Post`.
+  the `.ts`/`.astro` extension. The `@/` alias is configured in both
+  `astro.config.ts` (Vite) and `tsconfig.json` (`paths`) — keep both in sync.
+- Types shared with routes or tests live in `.ts`, never `.astro`:
+  `MetaProps`, `NOT_FOUND_META`, `RssPost`, `Post`.
 - The Zod schema library is `astro/zod`, not Valibot: Astro's
   content-collection validation hook is Zod-shaped end to end
   (`schema.safeParseAsync`, zod issue objects), and `astro/zod` re-exports
@@ -256,9 +258,14 @@ CLI dependencies are devDependencies used only by `cli/`: `@bomb.sh/router`
   `rel="noopener noreferrer"`, `<img>` serializes without ` /`, GFM tables
   use `style="text-align: …"` instead of `align="…"` (headers previously had
   alignment stripped by the old sanitizer).
-- No type-checker gate exists (`astro check` is not wired; `tsconfig.json` is
-  for editor tooling). `pnpm build` is what surfaces template and frontmatter
-  errors.
+- `pnpm check` is the type/formatter/linter gate: Biome (`biome.json`) plus
+  `astro check` (`@astrojs/check` + TypeScript; `tsconfig.json` maps `@/*` to
+  the repo root, and `src/env.d.ts` declares the `cloudflare:workers` module
+  used by `src/middleware.ts`). Biome checks Markdown with
+  `markdown.parser.frontmatter` on and `formatEmbeds` off (so post YAML and
+  code blocks stay as written) and skips `public/`; `.astro` lint only sees
+  frontmatter, so unused checks there are off (template references are
+  invisible to Biome).
 - Server processes fork: `pnpm start` (workerd) and `pnpm dev` (daemon) can
   outlive the parent shell. Kill the whole tree and confirm the port is free
   (`lsof -nP -iTCP:<port> -sTCP:LISTEN`) before re-verifying against a rebuilt
@@ -266,23 +273,23 @@ CLI dependencies are devDependencies used only by `cli/`: `@bomb.sh/router`
 
 ## Important Files
 
-| File                                      | Why it matters                                                                                                                   |
-| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `package.json` / `pnpm-workspace.yaml`    | Scripts, dependencies, pnpm 12 policy config.                                                                                  |
+| File                                      | Why it matters                                                                                                                                                                                         |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `package.json` / `pnpm-workspace.yaml`    | Scripts, dependencies, pnpm 12 policy config.                                                                                                                                                          |
 | `astro.config.ts`                         | SSR output, `@astrojs/cloudflare` adapter (`imageService: "compile"`, `session: false`), constrained image layout, `build.format: "file"`, Tailwind, `@/` alias, Sätteri `markdown:` processor wiring. |
-| `wrangler.jsonc`                          | Source-level Wrangler config (name, compat date/flags). The **generated** `dist/server/wrangler.json` is what `pnpm start` uses. |
-| `src/layouts/App.astro`                   | Document shell and every head tag, plus the GoatCounter `count.js` embed.                                                        |
-| `src/lib/meta.ts`                         | `MetaProps` / `NOT_FOUND_META` — change here first when meta changes.                                                            |
-| `src/content.config.ts`                   | `posts` collection: case-preserving `generateId`, Zod schema, `withReadEstimate` loader wrapper.                                 |
-| `utils/posts.ts`                          | `Post`, `toPost()`, `allPosts()` (date-desc), `recentPosts()`.                                                                   |
-| `utils/markdown/githubAlerts.ts`          | Sätteri mdast plugin: `> [!NOTE]` etc. → `div.markdown-alert` markup (golden HTML is the contract).                               |
-| `utils/markdown/headingAnchors.ts`        | Sätteri hast plugin: octicon hover-anchors on `h1`–`h6` with ids.                                                                |
-| `src/pages/posts/[id].astro`              | Prerendered post page (`getStaticPaths` emits exact + lowercase ids; `render(entry)` → `<Content />`).                           |
-| `src/middleware.ts`                       | Markdown negotiation for on-demand pages; case-insensitive post URL fallback through the `ASSETS` binding.                       |
-| `src/pages/rss-feed.ts`, `src/lib/rss.ts` | RSS endpoint (via `allPosts()`) and escaped XML builder (`<generator>Astro</generator>`).                                        |
-| `public/_headers`                         | `/posts/*` caching; `/charts/*` SVG MIME rules.                                                                                  |
-| `utils/charts/ssr.ts`                     | ApexCharts SSR bridge (`renderToHTML` → bare `<svg>`); the only module that may import `apexcharts`.                             |
-| `config.json`                             | Author registry (`authors.kitsonk`).                                                                                             |
+| `wrangler.jsonc`                          | Source-level Wrangler config (name, compat date/flags). The **generated** `dist/server/wrangler.json` is what `pnpm start` uses.                                                                       |
+| `src/layouts/App.astro`                   | Document shell and every head tag, plus the GoatCounter `count.js` embed.                                                                                                                              |
+| `src/lib/meta.ts`                         | `MetaProps` / `NOT_FOUND_META` — change here first when meta changes.                                                                                                                                  |
+| `src/content.config.ts`                   | `posts` collection: case-preserving `generateId`, Zod schema, `withReadEstimate` loader wrapper.                                                                                                       |
+| `utils/posts.ts`                          | `Post`, `toPost()`, `allPosts()` (date-desc), `recentPosts()`.                                                                                                                                         |
+| `utils/markdown/githubAlerts.ts`          | Sätteri mdast plugin: `> [!NOTE]` etc. → `div.markdown-alert` markup (golden HTML is the contract).                                                                                                    |
+| `utils/markdown/headingAnchors.ts`        | Sätteri hast plugin: octicon hover-anchors on `h1`–`h6` with ids.                                                                                                                                      |
+| `src/pages/posts/[id].astro`              | Prerendered post page (`getStaticPaths` emits exact + lowercase ids; `render(entry)` → `<Content />`).                                                                                                 |
+| `src/middleware.ts`                       | Markdown negotiation for on-demand pages; case-insensitive post URL fallback through the `ASSETS` binding.                                                                                             |
+| `src/pages/rss-feed.ts`, `src/lib/rss.ts` | RSS endpoint (via `allPosts()`) and escaped XML builder (`<generator>Astro</generator>`).                                                                                                              |
+| `public/_headers`                         | `/posts/*` caching; `/charts/*` SVG MIME rules.                                                                                                                                                        |
+| `utils/charts/ssr.ts`                     | ApexCharts SSR bridge (`renderToHTML` → bare `<svg>`); the only module that may import `apexcharts`.                                                                                                   |
+| `config.json`                             | Author registry (`authors.kitsonk`).                                                                                                                                                                   |
 
 ## Runtime/Tooling Preferences
 
@@ -321,8 +328,8 @@ CLI dependencies are devDependencies used only by `cli/`: `@bomb.sh/router`
 - **Expectation:** keep the existing tests passing and add co-located unit tests
   for new pure logic in `utils/`/`src/lib/`. Behaviour of routes, endpoints,
   RSS, caching headers and markup is verified by smoke runs, not unit tests.
-- **Required gates before yielding:** `pnpm install`, `pnpm build`,
-  `pnpm test`, `git diff --check`.
+- **Required gates before yielding:** `pnpm install`, `pnpm check`,
+  `pnpm build`, `pnpm test`, `git diff --check`.
 - **Manual QA:** `curl` each route and assert on **content** (titles, counts,
   headings), not just status codes. Dev (`pnpm dev`, :4321, `[::1]` only) and
   production-shaped (`pnpm start`, :8787, workerd) differ: `_headers` caching

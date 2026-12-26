@@ -27,25 +27,30 @@ function withReadEstimate(base: Loader): Loader {
 }
 
 const posts = defineCollection({
-  loader: withReadEstimate(glob({
-    base: "./posts",
-    pattern: "**/*.md",
-    generateId: ({ entry }) => entry.replace(/\.md$/, "").replace(/\/index$/, ""),
-  })),
-  schema: ({ image }) => z.object({
-    title: z.string().min(1),
-    date: z.coerce.date(),
-    author: z.string().min(1),
-    tags: z.array(z.string()).default([]),
-    hero: image().optional(),
-    heroAlt: z.string().optional(),
-    summary: z.string().optional(),
-    description: z.string().optional(),
-    readEstimate: z.number().optional(),
-  }).transform(({ summary, description, ...rest }) => ({
-    ...rest,
-    summary: summary ?? description ?? "",
-  })),
+  loader: withReadEstimate(
+    glob({
+      base: "./posts",
+      pattern: "**/*.md",
+      generateId: ({ entry }) => entry.replace(/\.md$/, "").replace(/\/index$/, ""),
+    }),
+  ),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string().min(1),
+        date: z.coerce.date(),
+        author: z.string().min(1),
+        tags: z.array(z.string()).default([]),
+        hero: image().optional(),
+        heroAlt: z.string().optional(),
+        summary: z.string().optional(),
+        description: z.string().optional(),
+        readEstimate: z.number().optional(),
+      })
+      .transform(({ summary, description, ...rest }) => ({
+        ...rest,
+        summary: summary ?? description ?? "",
+      })),
 });
 
 export const collections = { posts };

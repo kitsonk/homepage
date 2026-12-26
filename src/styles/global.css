@@ -175,8 +175,7 @@
 }
 
 .markdown blockquote {
-  @apply p-4 my-4 bg-gray-50 border-l-4 border-gray-300 italic font-medium leading-relaxed text-gray-900
-    dark:border-gray-500 dark:bg-gray-800 dark:text-white;
+  @apply p-4 my-4 bg-gray-50 border-l-4 border-gray-300 italic font-medium leading-relaxed text-gray-900 dark:border-gray-500 dark:bg-gray-800 dark:text-white;
 }
 
 .markdown code {
@@ -314,5 +313,9 @@
   }
 }
 /* Shiki diff tokens carry only fg vars; restore Prism's line backgrounds via attr match */
-.markdown pre span[style*="astro-code-token-inserted"] { @apply bg-dark-green-800; }
-.markdown pre span[style*="astro-code-token-deleted"] { @apply bg-red-950; }
+.markdown pre span[style*="astro-code-token-inserted"] {
+  @apply bg-dark-green-800;
+}
+.markdown pre span[style*="astro-code-token-deleted"] {
+  @apply bg-red-950;
+}

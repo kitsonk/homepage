@@ -1,11 +1,12 @@
 ---
 export const prerender = true;
 
-import App from "../layouts/App.astro";
+import { allPosts } from "@/utils/posts.ts";
 import Footer from "../components/Footer.astro";
 import PostCard from "../components/PostCard.astro";
-import { allPosts } from "@/utils/posts.ts";
+import App from "../layouts/App.astro";
 import type { MetaProps } from "../lib/meta.ts";
+
 const posts = await allPosts();
 
 const meta: MetaProps = {

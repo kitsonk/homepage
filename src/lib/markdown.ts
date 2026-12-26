@@ -28,7 +28,11 @@ export function buildFrontmatter(fields: Record<string, string | string[] | unde
   const lines: string[] = [];
   for (const [key, value] of Object.entries(fields)) {
     if (value === undefined) continue;
-    lines.push(Array.isArray(value) ? `${key}: [${value.map((v) => JSON.stringify(v)).join(", ")}]` : `${key}: ${JSON.stringify(value)}`);
+    lines.push(
+      Array.isArray(value)
+        ? `${key}: [${value.map((v) => JSON.stringify(v)).join(", ")}]`
+        : `${key}: ${JSON.stringify(value)}`,
+    );
   }
   return `---\n${lines.join("\n")}${lines.length ? "\n" : ""}---\n\n`;
 }
@@ -38,8 +42,8 @@ export function markdownResponse(body: string, canonical: string): Response {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
-      "Link": `<${canonical}>; rel="canonical"`,
-      "Vary": "Accept",
+      Link: `<${canonical}>; rel="canonical"`,
+      Vary: "Accept",
       "Cache-Control": "max-age=0, must-revalidate",
     },
   });

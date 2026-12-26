@@ -25,7 +25,10 @@ const SVG_CLOSE = "</svg>";
 
 type ApexSsrModule = {
   default: {
-    renderToHTML: (options: ApexChartOptions, ssrOptions: { width: number; height: number }) => Promise<string>;
+    renderToHTML: (
+      options: ApexChartOptions,
+      ssrOptions: { width: number; height: number },
+    ) => Promise<string>;
   };
 };
 
@@ -44,8 +47,11 @@ export function extractSvg(html: string): string {
 }
 
 /** Renders `options` to a standalone SVG document string. */
-export async function renderChartSvg(options: ApexChartOptions, size: ChartSize = {}): Promise<string> {
-  const mod = await import("apexcharts/ssr") as unknown as ApexSsrModule;
+export async function renderChartSvg(
+  options: ApexChartOptions,
+  size: ChartSize = {},
+): Promise<string> {
+  const mod = (await import("apexcharts/ssr")) as unknown as ApexSsrModule;
   const html = await mod.default.renderToHTML(options, {
     width: size.width ?? DEFAULT_CHART_WIDTH,
     height: size.height ?? DEFAULT_CHART_HEIGHT,
@@ -54,7 +60,10 @@ export async function renderChartSvg(options: ApexChartOptions, size: ChartSize 
 }
 
 /** Renders `options` to an `image/svg+xml` response ready for a chart endpoint. */
-export async function renderChartResponse(options: ApexChartOptions, size: ChartSize = {}): Promise<Response> {
+export async function renderChartResponse(
+  options: ApexChartOptions,
+  size: ChartSize = {},
+): Promise<Response> {
   const svg = await renderChartSvg(options, size);
   return new Response(svg, {
     headers: { "Content-Type": "image/svg+xml; charset=utf-8" },

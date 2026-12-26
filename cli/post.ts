@@ -29,7 +29,10 @@ export function slugify(title: string): string {
 }
 
 export function parseTags(value: string): string[] {
-  return value.split(",").map((tag) => tag.trim()).filter(Boolean);
+  return value
+    .split(",")
+    .map((tag) => tag.trim())
+    .filter(Boolean);
 }
 
 export function localIso(date: Date): string {
@@ -69,7 +72,9 @@ export async function scaffoldPost(
   if (heroSource) {
     const ext = path.extname(heroSource).toLowerCase();
     if (!HERO_TYPES.includes(ext)) {
-      throw new Error(`Unsupported hero image type: ${ext} (use png, jpg, jpeg, webp, avif or gif)`);
+      throw new Error(
+        `Unsupported hero image type: ${ext} (use png, jpg, jpeg, webp, avif or gif)`,
+      );
     }
     const info = await stat(heroSource).catch(() => undefined);
     if (!info?.isFile()) {

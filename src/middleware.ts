@@ -1,5 +1,5 @@
-import { defineMiddleware } from "astro:middleware";
 import { getCollection } from "astro:content";
+import { defineMiddleware } from "astro:middleware";
 import { findPostEntry } from "@/utils/posts.ts";
 import { prefersMarkdown } from "./lib/markdown.ts";
 
@@ -13,7 +13,9 @@ const POST_PATH = /^\/posts\/[^/]+$/;
 // resolve the casing the way the old SSR route did.
 async function postAsset(request: Request, id: string): Promise<Response | undefined> {
   try {
-    const { env } = await import(/* @vite-ignore */ "cloudflare:workers") as { env: { ASSETS?: { fetch(input: URL): Promise<Response> } } };
+    const { env } = (await import(/* @vite-ignore */ "cloudflare:workers")) as {
+      env: { ASSETS?: { fetch(input: URL): Promise<Response> } };
+    };
     const response = await env.ASSETS?.fetch(new URL(`/posts/${id}`, request.url));
     return response?.status === 200 ? response : undefined;
   } catch {

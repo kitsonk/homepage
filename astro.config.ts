@@ -1,8 +1,8 @@
-import { defineConfig } from "astro/config";
-import cloudflare from "@astrojs/cloudflare";
-import tailwindcss from "@tailwindcss/vite";
-import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
 import { fileURLToPath } from "node:url";
+import cloudflare from "@astrojs/cloudflare";
+import { satteri, satteriHeadingIdsPlugin } from "@astrojs/markdown-satteri";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "astro/config";
 import githubAlerts from "./utils/markdown/githubAlerts.ts";
 import headingAnchors from "./utils/markdown/headingAnchors.ts";
 

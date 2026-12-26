@@ -36,9 +36,9 @@ export default function githubAlerts() {
     name: "github-alerts",
     blockquote(node, ctx) {
       const first = node.children?.[0];
-      if (!first || first.type !== "paragraph") return;
+      if (first?.type !== "paragraph") return;
       const firstText = first.children?.[0];
-      if (!firstText || firstText.type !== "text") return;
+      if (firstText?.type !== "text") return;
       const match = firstText.value.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i);
       if (!match) return;
       const alert = ALERTS[match[1].toLowerCase()];
@@ -57,7 +57,9 @@ export default function githubAlerts() {
           height: "16",
           "aria-hidden": "true",
         },
-        children: [{ type: "element" as const, tagName: "path", properties: { d: alert.d }, children: [] }],
+        children: [
+          { type: "element" as const, tagName: "path", properties: { d: alert.d }, children: [] },
+        ],
       };
       const titlePara = {
         type: "paragraph" as const,

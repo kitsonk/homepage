@@ -2,7 +2,9 @@ import { expect, test } from "vitest";
 import { buildFrontmatter, markdownResponse, prefersMarkdown } from "./markdown.ts";
 
 test("prefersMarkdown - browser Accept returns false", () => {
-  expect(prefersMarkdown("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")).toBe(false);
+  expect(prefersMarkdown("text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8")).toBe(
+    false,
+  );
 });
 
 test("prefersMarkdown - wildcards return false", () => {
@@ -35,7 +37,9 @@ test("prefersMarkdown - empty q counts as 1", () => {
 });
 
 test("buildFrontmatter - quotes strings containing colon-space", () => {
-  expect(buildFrontmatter({ title: "Dojo 2.0: a thing" })).toBe('---\ntitle: "Dojo 2.0: a thing"\n---\n\n');
+  expect(buildFrontmatter({ title: "Dojo 2.0: a thing" })).toBe(
+    '---\ntitle: "Dojo 2.0: a thing"\n---\n\n',
+  );
 });
 
 test("buildFrontmatter - emits arrays as flow sequences", () => {

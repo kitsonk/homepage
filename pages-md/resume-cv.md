@@ -85,4 +85,4 @@ Previous Roles Upon Request
 
 ### Education
 
-I graduated *Cactus High School* in Glendale, Arizona in 1991. I attended a semester at *Glendale Community College* in Glendale, Arizona in 1992, but did not earn a degree.
+I graduated _Cactus High School_ in Glendale, Arizona in 1991. I attended a semester at _Glendale Community College_ in Glendale, Arizona in 1992, but did not earn a degree.

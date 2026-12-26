@@ -6,8 +6,7 @@ export function readEstimate(text: string) {
   return Math.max(
     1,
     Math.round(
-      [...englishSegmenter.segment(text)].filter((segment) => segment.isWordLike)
-        .length / WPM,
+      [...englishSegmenter.segment(text)].filter((segment) => segment.isWordLike).length / WPM,
     ),
   );
 }

@@ -3,10 +3,12 @@ import { allPosts } from "@/utils/posts.ts";
 
 export const GET: APIRoute = async () => {
   const posts = await allPosts();
-  const postItems = posts.map((post) => {
-    const link = `- [${post.title}](https://kitsonkelly.com/posts/${post.id}.md)`;
-    return post.summary ? `${link}: ${post.summary}` : link;
-  }).join("\n");
+  const postItems = posts
+    .map((post) => {
+      const link = `- [${post.title}](https://kitsonkelly.com/posts/${post.id}.md)`;
+      return post.summary ? `${link}: ${post.summary}` : link;
+    })
+    .join("\n");
   const text = `# 7 foot tall cactus
 
 > The homepage of Kitson P. Kelly.

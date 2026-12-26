@@ -1,20 +1,22 @@
 ---
 export const prerender = true;
 
-import App from "../../layouts/App.astro";
+import { getCollection, render } from "astro:content";
+import { findPostEntry, type Post, toPost } from "@/utils/posts.ts";
 import Footer from "../../components/Footer.astro";
 import PostArticle from "../../components/PostArticle.astro";
 import Recent from "../../components/Recent.astro";
+import App from "../../layouts/App.astro";
 import type { MetaProps } from "../../lib/meta.ts";
-import { getCollection, render } from "astro:content";
-import { findPostEntry, toPost, type Post } from "@/utils/posts.ts";
 
 export async function getStaticPaths() {
   const entries = await getCollection("posts");
   return entries.flatMap((entry) => {
     const lower = entry.id.toLowerCase();
     // Keep today's case-insensitive URL match: emit the lowercase variant too.
-    return lower === entry.id ? [{ params: { id: entry.id } }] : [{ params: { id: entry.id } }, { params: { id: lower } }];
+    return lower === entry.id
+      ? [{ params: { id: entry.id } }]
+      : [{ params: { id: entry.id } }, { params: { id: lower } }];
   });
 }
 

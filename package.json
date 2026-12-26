@@ -4,11 +4,13 @@
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "scripts": {
+    "check": "biome check --error-on-warnings . && astro check",
     "cli": "node cli/index.ts",
     "dev": "astro dev",
     "build": "astro build",
     "start": "wrangler dev -c dist/server/wrangler.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "format": "biome check --write ."
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.4",
@@ -20,9 +22,12 @@
     "tailwindcss": "^4.2.4"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.12",
     "@bomb.sh/router": "^0.8.2",
     "@clack/prompts": "^1.9.0",
     "@types/node": "^24.2.0",
+    "typescript": "^6.0.3",
     "valibot": "^1.6.0",
     "vitest": "^4",
     "wrangler": "^4.156.2"

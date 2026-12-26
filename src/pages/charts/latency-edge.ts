@@ -9,10 +9,7 @@ export const GET: APIRoute = () =>
     barChartOptions({
       name: "Avg Latency (ms)",
       color: "#788746",
-      labels: [
-        "Deno Deploy",
-        "Cloudflare Workers",
-      ],
+      labels: ["Deno Deploy", "Cloudflare Workers"],
       data: [316.38, 141.96],
     }),
   );

@@ -2,16 +2,17 @@
 export const prerender = true;
 
 import { getImage } from "astro:assets";
-import App from "../layouts/App.astro";
+import { allPosts, recentPosts } from "@/utils/posts.ts";
+import heroBg from "../assets/images/bg_green.jpg";
+import dojoLogo from "../assets/images/projects/dojo.png";
+import hotLogo from "../assets/images/projects/h-o-t.png";
+import oakLogo from "../assets/images/projects/oak.png";
 import Footer from "../components/Footer.astro";
 import PostCard from "../components/PostCard.astro";
 import Project from "../components/Project.astro";
-import { allPosts, recentPosts } from "@/utils/posts.ts";
+import App from "../layouts/App.astro";
 import type { MetaProps } from "../lib/meta.ts";
-import heroBg from "../assets/images/bg_green.jpg";
-import dojoLogo from "../assets/images/projects/dojo.png";
-import oakLogo from "../assets/images/projects/oak.png";
-import hotLogo from "../assets/images/projects/h-o-t.png";
+
 const posts = await allPosts();
 const heroBackground = await getImage({ src: heroBg, width: 1920, quality: 75, layout: "none" });
 

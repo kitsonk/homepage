@@ -1,6 +1,6 @@
 ---
-import config from "@/config.json";
 import { Image } from "astro:assets";
+import config from "@/config.json";
 import type { Post } from "@/utils/posts.ts";
 import { avatars } from "../lib/avatars.ts";
 
@@ -10,7 +10,10 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, author, date } = post;
-const { name, title: authorTitle } = config.authors[author as keyof typeof config["authors"]] ?? { name: "", title: "" };
+const { name, title: authorTitle } = config.authors[author as keyof (typeof config)["authors"]] ?? {
+  name: "",
+  title: "",
+};
 const avatar = avatars[author];
 const formatMedium = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium" });
 const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
@@ -43,7 +46,7 @@ const formatLong = new Intl.DateTimeFormat("en-GB", { dateStyle: "long" });
               </p>
               <p class="text-base font-light text-gray-500 dark:text-gray-400">
                 <time
-                  dateTime={date.toISOString()}
+                  datetime={date.toISOString()}
                   title={formatLong.format(date)}
                 >
                   {formatMedium.format(date)}

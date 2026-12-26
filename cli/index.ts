@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
-import { cancel, intro, isCancel, outro, text } from "@clack/prompts";
 import {
   command,
   description,
@@ -14,8 +13,9 @@ import {
   route,
   schema,
 } from "@bomb.sh/router";
+import { cancel, intro, isCancel, outro, text } from "@clack/prompts";
 import * as v from "valibot";
-import { localIso, parseTags, scaffoldPost, slugify, type NewPost } from "./post.ts";
+import { localIso, type NewPost, parseTags, scaffoldPost, slugify } from "./post.ts";
 
 const DATE_MESSAGE = "expected a date such as 2026-12-23T09:00:00+10:00";
 
@@ -105,7 +105,7 @@ interface NewPostFlags {
 
 async function ask(
   message: string,
-  validate?: (value: string) => string | undefined,
+  validate?: (value: string | undefined) => string | undefined,
 ): Promise<string> {
   const answer = await text({ message, validate });
   if (isCancel(answer)) {
@@ -159,13 +159,15 @@ async function createPost(model: NewPostFlags) {
   const slug = model.slug ?? slugify(title);
   const date = model.date ?? localIso(new Date());
 
-  const config = JSON.parse(
-    await readFile(path.join(process.cwd(), "config.json"), "utf8"),
-  ) as { authors?: Record<string, unknown> };
+  const config = JSON.parse(await readFile(path.join(process.cwd(), "config.json"), "utf8")) as {
+    authors?: Record<string, unknown>;
+  };
   const authorKeys = Object.keys(config.authors ?? {});
   const author = model.author ?? (authorKeys.includes("kitsonk") ? "kitsonk" : authorKeys[0]);
   if (!author || !authorKeys.includes(author)) {
-    throw new Error(`Unknown author ${JSON.stringify(author)}; expected one of: ${authorKeys.join(", ")}`);
+    throw new Error(
+      `Unknown author ${JSON.stringify(author)}; expected one of: ${authorKeys.join(", ")}`,
+    );
   }
 
   const post: NewPost = {
